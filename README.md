@@ -60,6 +60,10 @@ $skill-installer 请安装 https://github.com/zihayi/poteto/tree/main/skills/zh-
 
 </details>
 
+## 持续更新
+
+[最新 AI 协作方法与来源](docs/updates.md)：追踪 Lauren Tan 的公开分享，整理独立改编的中英文实践建议。
+
 ## 方法出处
 
 这些方法来自「土豆姐」Lauren Tan（[@poteto](https://x.com/poteto)）的公开分享。Poteto 独立整理并改写了中英文提示词和示例。
