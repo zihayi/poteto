@@ -63,6 +63,10 @@ The English and [Chinese](README.md#可选工具) versions share a name. Install
 
 </details>
 
+## Ongoing updates
+
+[Latest AI collaboration methods and sources](docs/updates.md): public advice from Lauren Tan, independently adapted into practical examples in both languages.
+
 ## Credits
 
 This independent project adapts approaches to working with AI shared by Lauren Tan ([@poteto](https://x.com/poteto)). The prompts and examples are adaptations in both languages.
