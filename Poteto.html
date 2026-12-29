@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Poteto · 提示词库</title>
+<style>
+:root{--ink:#191d3d;--low:#606681;--line:#e1e4ee;--cyan:#78efd1;--blue:#5045cb;--tint:#eeedff;--paper:#f6f7fc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 "Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}button,a,input,select{touch-action:manipulation}
+button,a{transition:background .16s,color .16s,box-shadow .16s;text-decoration:none;cursor:pointer}
+button{border:0;background:transparent;padding:0;font-weight:600}a{color:inherit}a:hover{color:var(--blue)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #7663f7;outline-offset:3px}
+[hidden]{display:none!important}.icon{width:18px;height:18px;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(1140px,92%);margin:0 auto}.row{display:flex;gap:10px;align-items:center}.split{justify-content:space-between}
+header{height:82px}.brand{font-family:"Segoe UI",Arial,sans-serif;font-size:26px;letter-spacing:-1px;font-weight:800;gap:11px}
+.brand svg{width:39px;height:41px}.right{gap:22px}.right a{font-weight:600;font-size:14px;gap:6px}
+.lang{background:#e9ebf5;border:1px solid #e1e4f0;padding:3px;display:flex;border-radius:12px}
+.lang button{font-size:13px;border-radius:9px;padding:5px 12px;color:var(--low)}
+.lang [aria-pressed=true]{background:white;box-shadow:0 1px 4px #1923531f;color:var(--ink)}
+.hero{padding:32px 4.3% 34px;color:white;border-radius:25px;background:radial-gradient(ellipse 31% 108% at 78% 50%,#3b4a88 0%,transparent 96%),linear-gradient(110deg,#171b39,#212754 70%,#151835);isolation:isolate;position:relative;overflow:hidden}
+.hero>svg{position:absolute;height:98%;top:1%;right:2%;z-index:-1}
+.kicker{font-weight:700;letter-spacing:2.2px;font-size:12px;color:var(--cyan);gap:9px}
+.kicker .icon{width:22px;height:22px;border-radius:6px;color:#151a3b;background:var(--cyan);padding:3px;stroke-width:2.6}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,3.5vw,45px);font-weight:750;line-height:1.26;letter-spacing:-1.2px;margin:10px 0 7px}
+:lang(en) h1{letter-spacing:-1.7px}
+.hero p{font-size:16px;color:#d4dcfa;margin-bottom:24px;max-width:62%}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:11px;padding:11px 19px;font-size:14px;font-weight:650;line-height:1.5}
+.install{color:#1b2143;background:#ffda7c}.install:hover{background:#ffe6a6}
+.guide{color:#f1f3ff;margin-left:1px}.guide:hover{background:#ffffff14;color:white}.guide .icon{width:15px}
+.layout{display:grid;grid-template-columns:298px minmax(0,1fr);gap:24px;align-items:start;margin:26px 0 34px}
+.panel{background:white;border:1px solid var(--line);border-radius:21px;box-shadow:0 5px 18px rgba(39,45,81,.035)}
+aside{padding:17px}.find{border:1px solid #dee1ee;border-radius:11px;padding:0 12px;color:var(--low);position:relative;background:#fafbfe}
+.find:focus-within{border-color:#8980db}.find input{width:100%;min-width:0;background:none;color:var(--ink);font-size:14px;padding:10px 0;border:none;outline:0}
+.find input::placeholder{color:#7c829b}.group{font-weight:650;letter-spacing:1.3px;color:#747b96;font-size:12px;margin:21px 10px 8px}
+.group span:last-child{font:12px/1.3 Consolas,monospace;background:var(--paper);padding:2px 6px;border-radius:5px}
+.item{display:flex;text-align:left;align-items:center;gap:12px;padding:10px 12px;width:100%;font-weight:550;font-size:14px;border-radius:10px;margin-top:2px;color:#393f60}
+.item .icon{color:#8289a6}.item:hover{background:#f5f5fc}
+.item[aria-current=true]{background:var(--tint);color:var(--blue);font-weight:700}
+.item[aria-current=true] .icon{color:var(--blue)}
+.item[aria-current=true]:after{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:#7569df;margin-left:auto}
+#smallMenu{display:none}#nothing{padding:24px 8px;font-size:14px;color:var(--low)}
+article{padding:30px 32px 25px}
+.number{font:bold 12px/1.4 Consolas,monospace;letter-spacing:1.2px;color:var(--blue)}
+.number i{font-style:normal;color:#9da1bb;padding:0 4px}
+.control{width:33px;height:33px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;color:#5c627e}
+.control:hover,.reset:hover{background:#f3f3fb;color:var(--blue)}
+#symbol{width:52px;height:52px;flex:none;display:grid;place-items:center;border-radius:16px;background:var(--tint);color:var(--blue)}
+#symbol .icon{width:27px;height:27px}
+#detail{gap:15px}h2{font-size:25px;font-weight:730;letter-spacing:-.5px;line-height:1.25}
+#sub{font-weight:600;color:#717994;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:3px}
+#why{color:var(--low);margin:18px 0 22px;font-size:15px}
+.editor{border:1px solid #dce0ed;border-radius:14px;overflow:hidden;background:#f9fafe}.editor:focus-within{border-color:#867be2;box-shadow:0 0 0 3px var(--tint)}
+.editbar{border-bottom:1px solid #e5e7f0;padding:9px 12px 9px 18px;color:#616987;font-size:13px;font-weight:600}.editbar .icon{width:16px}
+.reset{border-radius:8px;padding:4px 7px;gap:6px;font-size:13px;font-weight:550}
+textarea{width:100%;padding:16px 19px;min-height:149px;resize:vertical;background:none;border:0;display:block;font-size:16px;line-height:1.82;color:#22294d}
+.editor textarea:focus-visible{outline:none}
+.actions{margin-top:19px}.copy{background:var(--ink);color:white;min-width:144px}.copy:hover{background:#333969}
+.copy:disabled{opacity:.5;cursor:default}.note{font-size:13px;color:#707996;gap:7px}.note .icon{width:16px;color:#378175}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);color:var(--cyan);background:#151a36;box-shadow:0 6px 25px #18234a30;padding:12px 22px;border-radius:13px;font-weight:600;font-size:14px;max-width:94%;width:max-content;z-index:10}
+#manual{padding:15px;margin:18px 0 0;background:var(--tint);border-radius:12px;font-size:14px}
+#manual input{padding:6px;width:100%;border:1px solid #b2b5d1;margin-top:8px}
+footer{border-top:1px solid var(--line);padding:23px 0 35px;font-size:13px;color:var(--low)}
+footer a{font-weight:650}footer a:hover{text-decoration:underline}
+@media(min-width:901px){.workspace{position:sticky;top:22px}}
+@media(max-width:1050px){.hero>svg{height:88%;top:6%;right:-3%}.layout{grid-template-columns:255px minmax(0,1fr);gap:18px}article{padding:25px}.item{gap:8px;padding:9px;font-size:13px}.hero p{max-width:55%}.right{gap:14px}}
+@media(max-width:850px){
+ header{height:68px}.brand{font-size:23px}.brand svg{width:33px}.right a span{display:none}.right{gap:15px}
+ .hero{padding:24px 5%}.hero>svg{width:43%;height:auto;top:50%;right:0;transform:translateY(-50%)}
+ h1{font-size:clamp(20px,3.8vw,31px)}.hero p{font-size:14px;margin-bottom:18px}
+ .layout{display:block;margin:17px 0}aside.panel{padding:0;border:0;box-shadow:none;background:none;margin-bottom:14px}
+ #menu{display:none}#smallMenu{display:block;min-width:0;width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:white;font-weight:600}
+ #smallMenu:disabled{opacity:.55}.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}.find{background:white}
+}
+@media(max-width:600px){
+ .wrap{width:93%}.lang button{font-size:12px;padding:5px 9px}.right{gap:10px}.brand{font-size:20px;gap:7px}.brand svg{width:30px}
+ .hero{border-radius:18px;padding:23px 18px 19px}.hero>svg{width:46%;top:4px;right:-3%;transform:none}
+ .kicker{font-size:10px;gap:7px}.kicker .icon{width:18px;height:18px}
+ h1{max-width:65%;font-size:24px;letter-spacing:-.7px;text-wrap:balance;line-height:1.3;margin:11px 0 12px}
+ :lang(en) h1{letter-spacing:-.5px}.hero p{max-width:100%;font-size:13px;margin-bottom:14px}
+ .hero .row{gap:6px}.guide{padding-left:10px;padding-right:6px}.btn{font-size:13px;gap:6px;padding-top:10px;padding-bottom:10px}.install{padding-left:12px;padding-right:12px}
+ .choice{grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);gap:8px}#smallMenu{font-size:13px;padding:10px 6px}.find input{font-size:13px}
+ .find{padding:0 9px;gap:6px}article{padding:19px 16px;border-radius:17px}h2{font-size:20px}#symbol{display:none}#sub{font-size:10px}#detail{gap:0}
+ .number{display:none}.control{width:29px;height:29px}.step{gap:6px}#why{font-size:14px;margin:12px 0 15px}
+ .editbar{padding:7px 9px 7px 13px;font-size:12px}.reset{font-size:12px}textarea{font-size:15px;line-height:1.7;padding:12px 14px}
+ .actions{margin-top:15px;flex-wrap:wrap}.note{font-size:12px}.copy{min-width:auto;padding-left:13px;padding-right:13px}
+ footer{display:flex;flex-wrap:wrap;gap:4px!important;font-size:12px}.hero p{max-width:100%}
+}
+@media(max-width:600px){
+ h1 span{display:block}h1:lang(zh-CN){font-size:clamp(22px,6.2vw,27px)}
+ .hero>svg{max-height:132px}
+ .hero .guide{padding:8px 3px 8px 7px}
+ .hero .guide .icon{width:13px}
+ .hero a,.install{white-space:nowrap}
+}
+@media(max-width:395px){
+ .hero:lang(en) .btn{font-size:12px;padding-left:7px;padding-right:7px}
+ .hero:lang(en) .guide .icon{display:none}
+ .hero:lang(en) .guide{padding-right:0}
+ .choice:lang(en){grid-template-columns:1fr}
+ .actions{display:grid;grid-template-columns:1fr}
+ .note{justify-content:center;order:2}
+}
+</style>
+</head>
+<body>
+<header class="wrap row split">
+ <div class="brand row"><svg viewBox="0 0 45 46" aria-hidden="true"><path d="M22 13Q11 13 11 3Q22 4 22 13Q23 2 35 2Q35 12 22 13" fill="#63e0bc" stroke="#171c39" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 10Q37 9 40 25Q47 43 23 43Q-2 43 4 26Q8 10 24 10Z" fill="#ffcf66" stroke="#171c39" stroke-width="2.7"/><g stroke="#171c39" stroke-width="2.5" fill="#ffefba"><circle cx="15" cy="25" r="6"/><circle cx="30" cy="25" r="6"/><path d="M21 25h3M19 34q3 4 7 0" fill="none" stroke-linecap="round"/></g><g fill="#171c39"><circle cx="15" cy="25" r="1.9"/><circle cx="30" cy="25" r="1.9"/></g></svg>Poteto</div>
+ <nav class="right row">
+  <div class="lang" aria-label="Language"><button id="zh" lang="zh-CN">简体中文</button><button id="en" lang="en">English</button></div>
+  <a class="row" aria-label="GitHub" href="https://github.com/zihayi/poteto" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M12 .7A11.6 11.6 0 008.3 23.3c.6.1.8-.2.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.4 1 .1-.7.4-1.2.8-1.5-2.6-.3-5.4-1.3-5.4-5.7 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.2-3.1 0 0 1-.3 3.3 1.2a11 11 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.3 2.8.2 3.1a4.7 4.7 0 011.2 3.2c0 4.4-2.8 5.4-5.4 5.7.4.4.8 1.1.8 2.2v3.1c0 .4.2.7.8.6A11.6 11.6 0 0012 .7Z"/></svg><span>GitHub</span></a>
+ </nav>
+</header>
+<main class="wrap">
+ <section class="hero">
+  <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="715 0 690 410" aria-hidden="true">
+  <defs>
+    <linearGradient id="night" x2="1" y2=".38">
+      <stop stop-color="#13162f"/>
+      <stop offset=".56" stop-color="#1d2148"/>
+      <stop offset="1" stop-color="#151a39"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#556cc1" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#485bb6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gold" cx=".34" cy=".24" r=".8">
+      <stop stop-color="#fff1af"/>
+      <stop offset=".46" stop-color="#ffdb79"/>
+      <stop offset=".81" stop-color="#ffbe56"/>
+      <stop offset="1" stop-color="#f49a46"/>
+    </radialGradient>
+    <linearGradient id="glove" x2=".22" y2="1">
+      <stop stop-color="#ffe89a"/>
+      <stop offset=".66" stop-color="#ffc75f"/>
+      <stop offset="1" stop-color="#ec873e"/>
+    </linearGradient>
+    <linearGradient id="mint" x2=".25" y2="1">
+      <stop stop-color="#92ffe3"/>
+      <stop offset="1" stop-color="#42d7ba"/>
+    </linearGradient>
+    <linearGradient id="lens" x2=".5" y2="1">
+      <stop stop-color="#fff9d7"/>
+      <stop offset="1" stop-color="#ffe293"/>
+    </linearGradient>
+    <linearGradient id="console" x2=".9" y2="1">
+      <stop stop-color="#414a84"/>
+      <stop offset="1" stop-color="#222950"/>
+    </linearGradient>
+    <linearGradient id="paper" x2=".4" y2="1">
+      <stop stop-color="#fffefa"/>
+      <stop offset="1" stop-color="#d8e1ff"/>
+    </linearGradient>
+    <clipPath id="banner">
+      <rect width="1440" height="410" rx="32"/>
+    </clipPath>
+    <path id="star" d="M0-20C2-6 4-3 17 0 4 3 2 6 0 20-2 6-4 3-17 0-4-3-2-6 0-20Z"/>
+    <path id="o" fill-rule="evenodd" d="M56 34C89 34 112 57 112 90S89 146 56 146 0 123 0 90 23 34 56 34ZM56 62C42 62 32 73 32 90S42 118 56 118 80 107 80 90 70 62 56 62Z"/>
+    <path id="t" d="M17 14Q17 11 20 11H46Q49 11 49 14V37H71Q74 37 74 40V60Q74 63 71 63H49V102C49 113 54 117 64 117L72 116Q75 116 75 119V140Q75 143 72 143C67 145 61 146 54 146 29 146 17 133 17 107V63H4Q1 63 1 60V40Q1 37 4 37H17Z"/>
+    <g id="dimple" transform="rotate(-22)">
+      <ellipse cy="2" rx="5" ry="3.8" fill="#fff0a5" opacity=".66"/>
+      <ellipse rx="5" ry="3.4" fill="#d98037"/>
+    </g>
+    <g id="glasses">
+      <circle r="45" cy="4" fill="#cd7138" opacity=".36"/>
+      <circle r="44" fill="url(#lens)" stroke="#1a203c" stroke-width="8"/>
+      <path d="M-31-11Q-26-26-10-31" fill="none" stroke="white" stroke-width="6" stroke-linecap="round"/>
+      <ellipse cy="4" rx="10" ry="15" fill="#1a203c"/>
+      <circle cx="-3" cy="-2" r="3.4" fill="white"/>
+    </g>
+  </defs>
+
+  <g>
+    <g fill="none" stroke="#95abff" stroke-width="1.6" opacity=".14">
+      <circle cx="1064" cy="206" r="236"/>
+      <circle cx="1064" cy="206" r="302"/>
+      <circle cx="1064" cy="206" r="372"/>
+    </g>
+
+    <!-- Orbit -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M820 124C848 29 1012 31 1126 45S1357 130 1340 228C1319 351 1101 392 982 376S787 313 811 218" stroke="#92afff" opacity=".68" stroke-width="3" stroke-dasharray="4 12"/>
+      <path d="M1279 301 1276 317 1292 320" stroke="#a9bdff" stroke-width="4"/>
+    </g>
+    <g fill="#ffe288">
+      <use xlink:href="#star" transform="translate(759 86) scale(.84)"/>
+      <use xlink:href="#star" transform="translate(1264 82) scale(1.2)"/>
+      <use xlink:href="#star" transform="translate(1349 304) scale(.58)"/>
+      <circle cx="869" cy="328" r="4"/>
+      <circle cx="1295" cy="65" r="3"/>
+    </g>
+    <g fill="#82f7da">
+      <use xlink:href="#star" transform="translate(767 295) scale(1.08)"/>
+      <use xlink:href="#star" transform="translate(1350 133) scale(.65)"/>
+      <use xlink:href="#star" transform="translate(1226 345) scale(.77)"/>
+      <circle cx="883" cy="89" r="4"/>
+      <circle cx="733" cy="254" r="3"/>
+    </g>
+    <g fill="#b9c8ff">
+      <circle cx="807" cy="61" r="3"/>
+      <circle cx="1358" cy="241" r="3"/>
+      <circle cx="1192" cy="42" r="3"/>
+      <circle cx="789" cy="328" r="3"/>
+      <circle cx="1278" cy="364" r="3"/>
+    </g>
+
+    <!-- Sprout, feet and body -->
+    <ellipse cx="1061" cy="363" rx="135" ry="12" opacity=".43" fill="#0c1230"/>
+    <g stroke="#161c38" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="url(#mint)" d="M1054 91C1017 85 993 72 991 41 1026 38 1052 51 1054 91Z"/>
+      <path fill="url(#mint)" d="M1050 91C1043 49 1068 24 1113 22 1111 61 1095 82 1050 91Z"/>
+      <path d="M1052 89Q1064 61 1084 47M1046 81 1018 60" fill="none" stroke="#178575" stroke-width="4"/>
+      <path fill="url(#glove)" d="M982 293C954 308 939 348 967 354 993 360 1020 344 1023 313ZM1089 313C1099 348 1145 366 1159 347 1173 328 1151 307 1134 297Z"/>
+      <path fill="url(#gold)" d="M1069 72C1144 69 1168 122 1176 182 1182 220 1209 249 1181 289 1156 326 1100 335 1035 331 956 327 910 299 916 235 920 195 936 146 966 114 993 85 1028 76 1069 72Z"/>
+      <path fill="#d87635" opacity=".48" stroke="none" d="M920 238C931 274 952 296 1001 305 1063 316 1156 307 1190 264 1176 318 1114 331 1035 327 959 323 914 298 920 238Z"/>
+      <path d="M967 133Q987 103 1026 94" stroke="#fff5bc" stroke-width="10" fill="none"/>
+      <path d="M1041 90 1047 89" stroke="#fff5bc" stroke-width="9" fill="none"/>
+    </g>
+    <use xlink:href="#dimple" transform="translate(1111 104) scale(1.2)"/>
+    <use xlink:href="#dimple" transform="translate(1126 117) scale(.75)"/>
+    <use xlink:href="#dimple" transform="translate(1095 108) scale(.65)"/>
+    <use xlink:href="#dimple" transform="translate(1013 290) scale(1.25)"/>
+    <use xlink:href="#dimple" transform="translate(998 279) scale(.75)"/>
+    <use xlink:href="#dimple" transform="translate(1089 275) scale(.82)"/>
+    <use xlink:href="#dimple" transform="translate(1102 281) scale(.58)"/>
+
+    <!-- Face -->
+    <g transform="translate(1050 184) rotate(-4)">
+      <ellipse cx="-85" cy="45" rx="21" ry="10" fill="#fa8a59"/>
+      <ellipse cx="85" cy="45" rx="21" ry="10" fill="#fa8a59"/>
+      <path d="M-125-7-98-3M-12 1Q0-8 12 1M98-3 119-6" stroke="#1a203c" stroke-width="8" stroke-linecap="round" fill="none"/>
+      <use xlink:href="#glasses" x="-55"/>
+      <use xlink:href="#glasses" x="55"/>
+      <path d="M-16 49C-10 64 10 64 16 49" fill="none" stroke="#1a203c" stroke-width="6.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Terminal -->
+    <g transform="translate(846 204) rotate(-10)" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="-76" y="-54" width="152" height="117" rx="19" fill="#111835" stroke="#111835" stroke-width="7"/>
+      <rect x="-76" y="-60" width="152" height="117" rx="19" fill="url(#console)" stroke="#111835" stroke-width="7"/>
+      <rect x="-71" y="-55" width="142" height="107" rx="14" fill="none" stroke="#91a1e6" stroke-width="3"/>
+      <path d="M-70-26H70" stroke="#91a1e6" stroke-width="2.5"/>
+      <circle cx="-53" cy="-40" r="4.6" fill="#ff957e"/>
+      <circle cx="-38" cy="-40" r="4.6" fill="#ffda77"/>
+      <circle cx="-23" cy="-40" r="4.6" fill="#77f2d4"/>
+      <path d="M-36-5-14 13-36 31M0 31H31" fill="none" stroke="#89ffe1" stroke-width="9"/>
+    </g>
+
+    <!-- Checked report -->
+    <g transform="translate(1245 203) rotate(10)" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="-64" y="-69" width="128" height="153" rx="19" fill="#8c9ad7" stroke="#141b39" stroke-width="7"/>
+      <rect x="-64" y="-76" width="128" height="153" rx="19" fill="url(#paper)" stroke="#141b39" stroke-width="7"/>
+      <circle cy="-17" r="35" fill="url(#mint)"/>
+      <path d="M-17-16-5-4 18-29" fill="none" stroke="#142c42" stroke-width="9"/>
+      <path d="M-10 38H37M-10 54H18" stroke="#919fd3" stroke-width="7"/>
+    </g>
+
+    <!-- Mittens in front of the cards -->
+    <g stroke="#161c38" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="url(#glove)">
+      <path d="M949 275C929 289 889 272 885 250 882 237 892 225 905 225 920 224 928 236 934 245"/>
+      <path d="M1144 270C1164 294 1205 276 1215 250 1220 237 1209 225 1195 225 1180 224 1172 236 1166 245"/>
+      <path d="M895 245Q896 237 904 236M1196 236Q1204 237 1205 245" fill="none" stroke="#ffebaa" stroke-width="5"/>
+    </g>
+  </g>
+</svg>
+
+  <div class="kicker row"><span data-icon="terminal"></span>CODEX SKILL</div>
+  <h1 id="title"></h1><p id="intro"></p>
+  <div class="row"><button class="btn install" id="install"><span data-icon="download"></span><span id="installText"></span></button>
+   <a class="btn guide" id="guide" target="_blank" rel="noreferrer"><span id="guideText"></span><span data-icon="external"></span></a></div>
+ </section>
+ <div id="manual" hidden><label><span id="manualText"></span><input readonly id="manualValue"></label></div>
+ <div class="layout">
+  <aside class="panel">
+   <div class="choice">
+    <label class="row find"><span data-icon="search"></span><input type="search" autocomplete="off" id="search"></label>
+    <select id="smallMenu"></select>
+   </div>
+   <nav id="menu"></nav><p id="nothing" hidden></p>
+  </aside>
+  <article class="panel workspace">
+   <div class="row split">
+    <div class="row" id="detail"><span id="symbol"></span><div><div id="sub"></div><h2 id="name"></h2></div></div>
+    <div class="row step"><div class="number" id="counter"></div><button class="control" id="prev" data-icon="prev"></button><button class="control" id="next" data-icon="next"></button></div>
+   </div>
+   <p id="why"></p>
+   <div class="editor">
+    <div class="row split editbar"><label for="body" class="row"><span data-icon="edit"></span><span id="label"></span></label>
+     <button id="reset" class="row reset"><span data-icon="reset"></span><span id="resetText"></span></button>
+    </div>
+    <textarea spellcheck="false" id="body"></textarea>
+   </div>
+   <div class="row split actions"><p class="note row"><span data-icon="lock"></span><span id="note"></span></p><button class="btn copy" id="copy"><span data-icon="copy"></span><span id="copyText"></span></button></div>
+  </article>
+ </div>
+</main>
+<footer class="wrap row split"><span>Poteto &nbsp;·&nbsp; <span id="footer"></span></span><a href="https://github.com/cursor/plugins/tree/main/pstack" target="_blank" rel="noreferrer">Inspired by Lauren Tan &amp; pstack ↗</a></footer>
+<div id="toast" role="status" hidden></div>
+<script>
+"use strict";
+const prompts=[
+  [
+    "$poteto 只复述，先别动手。\n用自己的话讲讲我想解决什么问题、希望最终得到什么。\n把我明确说过的限制和你推测的前提分开，等我确认。",
+    "$poteto 采访我。\n我有一段还没理顺的想法 [贴原话]。\n每次只问一个最影响结果的问题，根据回答继续。\n帮我说清平时怎样做决定、相信哪些信息、怎么检查结果、什么情况需要我介入。\n信息够了就写成任务说明。",
+    "$poteto 补词。\n我想要的效果是 [描述现象或给样本]，不知道专业上叫什么。\n给我对应的中英文术语，用大白话解释。\n几个概念都像时，告诉我看哪里能分辨。\n最后用最贴切的词重写需求。",
+    "$poteto 只打磨这段提示词 [原文]。\n不扩大范围。\n指出专家会补做什么、会看哪些原始材料、采用什么具体方法，以及如何独立验收。\n输出能直接复制的新版提示词，暂不执行里面的任务。",
+    "$poteto 挑战一下 [指标] 能否提升 100 倍。\n保持 [不可牺牲的功能或质量]。\n先测当前水平，找真正的瓶颈，考虑有没有整段工作可以省掉。\n用相同输入、环境和评价标准比较，报告实际提升和代价。",
+    "$poteto 验证这个结论 [结论]。\n找到原始依据，设计最可能推翻它的检查并在可行时实际执行。\n给出可复核的数据或出处、复现步骤和适用边界。\n把证据不足的地方标出来。",
+    "$poteto 教我 [主题]。\n我已经懂 [基础]。\n从眼前这个例子出发，先解释直觉，再带我走一遍它怎样工作、为什么这么设计、换个条件会怎样。\n最后出一道迁移练习，先别公布答案。",
+    "$poteto 比选解决 [问题] 的不同办法。\n先定统一的评价标准，再独立提出候选。\n对有争议的技术判断，尽量用小实验或样品比较。\n说明你推荐哪个、根据是什么、什么条件下应该换另一个。",
+    "$poteto 防复发。\n这个错误 [描述或日志] 已发生多次。\n找出共同根因，在本次任务范围内优先用结构或自动检查防止再犯。\n用一个真实旧例和一个正确用例验证，列出仍需人工判断的地方。",
+    "$poteto 优化流程。\n我平时这样完成 [目标和现有步骤]。\n找出能省掉、合并、并行或自动化的部分。\n说明冲突信息以什么为准、失败后如何恢复、何时要找我。\n用正常案例和例外各试一次。\n先给方案，不接入外部系统。",
+    "$poteto 先补词再深化。\n把这段研究设想改写成可检验的研究问题，明确变量、对照、原始数据和可能的反例。\n保留样本范围，不替我编写实验结果。",
+    "$poteto 排查并修复 UART 高负载丢包。\n保留协议和波特率，先找复现条件，再修复并做回归验证。\n把主机测试、仿真和上板证据分开，无法上板时给出最短验证步骤。",
+    "$poteto 先采访我了解基础，再用一个实际例子教我如何区分互斥锁和信号量，最后给我一道判断题检验理解。"
+  ],
+  [
+    "$poteto Restate my request in your own words and wait for my confirmation. What problem am I trying to solve, and what do I want to end up with? Separate the constraints I stated from the assumptions you're making. Hold off on doing the work.",
+    "$poteto Interview me about this rough idea [paste your thoughts]. Ask one question at a time. Start with the one that would most affect the outcome, then follow up based on my answer. Help me explain how I usually make decisions, which information I trust, how I check results, and when I need to step in. Once you have enough detail, write a task brief.",
+    "$poteto Reframe my request. I want [describe the effect or share a sample], but I don't know the technical term. Give me the terms in English and Chinese and explain them in plain language. If several concepts fit, tell me what to look for to tell them apart. Then rewrite my request using the best fit.",
+    "$poteto Sharpen this prompt only [paste the original]. Keep the same scope. Identify any steps an expert would add, which primary sources or raw inputs they'd examine, what methods they'd use, and how someone else could check the result independently. Give me a revised prompt I can copy. Don't carry out the task in the prompt yet.",
+    "$poteto Can we improve [metric] by a factor of 100 while preserving [essential functionality or quality]? Measure the baseline first. Find the actual bottleneck and look for whole steps we could eliminate. Compare before and after using the same inputs, environment, and evaluation criteria. Report the measured improvement and what it cost.",
+    "$poteto Check this claim [claim]. Trace it to the original evidence. Design the test most likely to disprove it and run it if feasible. Show data or sources I can check, explain how to reproduce the result, and say where the conclusion applies. Flag any gaps in the evidence.",
+    "$poteto Teach me [topic]. I already understand [background]. Start with the example in front of us. Give me the intuition, then walk me through how it works, why it was designed this way, and what would happen if one condition changed. End with an exercise that asks me to apply the idea to a new situation. Don't reveal the answer yet.",
+    "$poteto Compare ways to solve [problem]. Set common evaluation criteria first, then develop each option independently. Where technical judgments differ, use a small experiment or sample to compare them if possible. Which option do you recommend, what evidence supports it, and when would you switch to another?",
+    "$poteto Help me prevent this recurring error [description or log]. Find the common root cause. Within the scope of this task, prioritize design changes or automated checks that prevent a repeat. Test the fix against one real past failure and one valid case. List any decisions that still need human judgment.",
+    "$poteto Help me improve my workflow [goal and current steps]. Identify what we can remove, combine, run in parallel, or automate. Explain which source takes precedence when information conflicts, how to recover from failure, and when to bring me in. Walk through one routine case and one exception. For now, give me a plan only. Don't connect to external systems.",
+    "$poteto Use Reframe, then Sharpen. Turn this research idea into a testable question. Specify the variables, controls, raw data, and potential counterexamples. Keep the same sampling boundaries and don't invent results.",
+    "$poteto Diagnose and fix UART packet loss under heavy load. Keep the protocol and baud rate unchanged. Find the conditions that reproduce the issue, then fix it and run regression tests. Report host tests, simulations, and tests on the target board separately. If you can't test on the board, give me the shortest set of steps to verify the fix there.",
+    "$poteto Interview me first to find out what I already know. Then use a practical example to teach me how to tell a mutex from a semaphore. End with one true-or-false question to check my understanding."
+  ]
+];
+const $=id=>document.getElementById(id);
+const shapes={
+ terminal:"M4 5l7 7-7 7m9 0h7",download:"M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4",external:"M5 19 19 5M7 5h12v12",
+ search:"M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0m-2.2 5.3L21 21",edit:"m15 5 4 4m-15 11 5-1L21 7l-4-4L5 15z",
+ reset:"M4 10a8.2 8.2 0 1 1 2 8M4 4v6h6",lock:"M7 10V7a5 5 0 0 1 10 0v3m-12 0h14v11H5zm7 4v3",
+ copy:"M8 8h13v13H8zM16 5V3H3v13h2",prev:"m15 6-6 6 6 6",next:"m9 6 6 6-6 6",
+ restate:"M4 7h15l-4-4m5 14H5l4 4M4 7l4 4m12 6-4-4",interview:"M5 4h14q2 0 2 2v9q0 2-2 2h-8l-6 4v-4H3V6q0-2 2-2M7 9h10M7 13h6",
+ reframe:"M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14",sharpen:"m12 2 2.8 7.2L22 12l-7.2 2.8L12 22l-2.8-7.2L2 12l7.2-2.8zM20 2v4m-2-2h4",
+ stretch:"M3 18l7-7 4 4 7-10m-7 0h7v7",verify:"M21 12a9 9 0 1 1-9-9q2 0 4 1M8 11l4 4 9-10",
+ teach:"M2 9 12 4l10 5-10 5zM6 11v6q6 5 12 0v-6m4-2v7",compare:"M4 6h16M12 3v17m-4 1h8M5 7l-4 8q4 4 8 0zm14 0-4 8q4 4 8 0z",
+ correct:"M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6",flow:"M4 5h5v5H4zM15 15h5v5h-5zM9 7h6q3 0 3 3v2M6 13v2q0 3 3 3h3",
+ research:"M8 3h8M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M7 15h10",debug:"M8 6l-6 6 6 6M16 6l6 6-6 6m-2-14-4 16",
+ study:"M9 18q0-2-2-4a7 7 0 1 1 10 0q-2 2-2 4zM10 22h4"
+};
+const icon=k=>'<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="'+shapes[k]+'"/></svg>';
+document.querySelectorAll("[data-icon]").forEach(node=>node.innerHTML=icon(node.dataset.icon));
+const items=[
+ ["restate","Restate","复述目标","Restate the goal","消息太长、背景太多？先看看 Codex 理解的目标和你想做的事是否一致。","Check how Codex understood your goal before it starts work on a long or messy brief."],
+ ["interview","Interview","反向采访","Interview me","把零散的想法交给 Codex，让它一次问一个关键问题，帮你理清需求。","Share a rough idea. Let Codex draw out the details one question at a time."],
+ ["reframe","Reframe","补齐专业术语","Find the right terms","知道想要什么效果，却说不出专业名词？从现象出发，把需求说得更准确。","Describe the effect you want. Find the vocabulary to ask for it precisely."],
+ ["sharpen","Sharpen","深化提示词","Sharpen a prompt","保留任务范围，补齐原始资料、专业方法和独立验收标准。","Keep the scope fixed and add primary sources, expert methods and an independent check."],
+ ["stretch","100×","挑战性能目标","Set a stretch goal","先测现状，重新检查瓶颈，再用相同条件比较实际提升。","Measure the baseline, challenge the bottleneck and compare results under matching conditions."],
+ ["verify","Prove","用证据验收","Verify a claim","检验结论最怕哪一个反例，区分实测结果、推断和未经验证的假设。","Try to disprove a claim and separate what you measured from what you inferred."],
+ ["teach","Teach","讲透一个概念","Learn a concept","从你熟悉的例子开始，弄清它如何运行、为何这样设计，以及何时会失效。","Start with a familiar example, see how it works and test where the idea stops applying."],
+ ["compare","Arena","比较不同方案","Compare options","用同一组标准比较候选方案，让原型或实验帮你做取舍。","Compare alternatives against the same criteria. Use a prototype to settle a close call."],
+ ["correct","Correct","防止错误复发","Prevent a repeat","从真实错误中找共同原因，检查新的约束能否拦住旧问题。","Find the shared cause of past mistakes and see if a new check catches them."],
+ ["flow","Automate","改进日常流程","Improve a workflow","用日常案例和特殊情况走一遍，找出可以省掉的步骤和需要人判断的地方。","Try a routine case and an exception to see which steps you can skip and where to keep oversight."],
+ ["research","Reframe + Sharpen","论文研究","Research","把研究设想变成可检验的问题，明确对照和可能的反例。","Turn a research idea into a testable question with controls and counterexamples."],
+ ["debug","Diagnose + Prove","编程排障","Debugging","以串口丢包为例，分开报告主机测试、仿真和实际硬件的证据。","Investigate packet loss and keep host, simulation and hardware test results distinct."],
+ ["study","Interview + Teach","学习新领域","Learning","从已有知识出发，用具体案例和一道练习检验理解。","Build on what you know and check your understanding with a practical exercise."]
+];
+const drafts=[{},{}];
+let lang=navigator.language.toLowerCase().startsWith("zh")?0:1, current=0, visible=[], timer;
+const t=(zh,en)=>lang?en:zh;
+const key=()=>lang?"en":"zh-CN";
+const original=()=>prompts[lang][current];
+const put=(id,zh,en)=>$(id).textContent=t(zh,en);
+const title=i=>items[i][2+lang];
+function resize(){
+  const area=$("body");
+  area.style.height="auto";
+  area.style.height=Math.max(160,Math.min(420,area.scrollHeight+3))+"px";
+}
+function display(){
+ const entry=items[current];
+ $("symbol").innerHTML=icon(entry[0]);
+ $("sub").textContent=entry[1];
+ $("name").textContent=title(current);
+ $("why").textContent=entry[4+lang];
+ $("counter").innerHTML=String(current+1).padStart(2,"0")+'<i> / </i>'+items.length;
+ $("body").value=drafts[lang][current]??original();
+ $("copy").disabled=!$("body").value.trim();
+ $("smallMenu").value=String(current);
+ $("menu").querySelectorAll("button").forEach(b=>b.setAttribute("aria-current",String(+b.value===current)));
+ $("manual").hidden=true;
+ resize();
+}
+function select(i){current=i;display()}
+function filter(){
+ const q=$("search").value.trim().toLowerCase();
+ visible=items.map((_,i)=>i).filter(i=>[...items[i],prompts[0][i],prompts[1][i]].join(" ").toLowerCase().includes(q));
+ const menu=$("menu"), small=$("smallMenu");
+ menu.replaceChildren();small.replaceChildren();
+ for(const [start,end,group] of [[0,10,t("基础方法","METHODS")],[10,13,t("场景组合","COMBINATIONS")]]){
+  const list=visible.filter(i=>i>=start&&i<end);
+  if(!list.length)continue;
+  const header=document.createElement("h3");
+  header.className="group row split";header.innerHTML="<span>"+group+"</span><span>"+list.length+"</span>";menu.append(header);
+  const set=document.createElement("optgroup");set.label=group;small.append(set);
+  for(const i of list){
+   const btn=document.createElement("button");btn.className="item";btn.value=i;
+   btn.innerHTML=icon(items[i][0])+"<span>"+title(i)+"</span>";btn.onclick=()=>select(i);menu.append(btn);
+   set.append(new Option(title(i),String(i)));
+  }
+ }
+ $("nothing").hidden=!!visible.length;small.disabled=!visible.length;
+ for(const id of ["prev","next"])$(id).disabled=visible.length<2;
+ if(visible.length&&!visible.includes(current))current=visible[0];
+ display();
+}
+function render(){
+ document.documentElement.lang=key();
+ document.title=t("Poteto · 提示词库","Poteto · Prompt library");
+ for(const [i,id] of ["zh","en"].entries())$(id).setAttribute("aria-pressed",String(lang===i));
+ put("title","从想法到可验证的结果","From intent to evidence.");
+ put("intro","选一个模板，换成你的任务，复制到 Codex。","Choose a prompt, make it yours and paste it into Codex.");
+ put("installText","复制安装指令","Copy install prompt");put("guideText","使用指南","Read the guide");
+ if(!lang)$("title").innerHTML='从想法到<span>可验证的结果</span>';
+ $("guide").href="https://github.com/zihayi/poteto/blob/main/docs/guide."+key()+".md";
+ $("search").placeholder=t("搜索提示词","Search prompts");$("search").setAttribute("aria-label",$("search").placeholder);
+ $("smallMenu").setAttribute("aria-label",t("选择提示词","Choose a prompt"));
+ $("prev").setAttribute("aria-label",t("上一个模板","Previous prompt"));$("next").setAttribute("aria-label",t("下一个模板","Next prompt"));
+ put("nothing","没有找到匹配项，试试其他关键词。","No matches. Try another search.");
+ put("label","编辑提示词","Edit prompt");put("resetText","恢复原文","Reset");put("copyText","复制提示词","Copy prompt");
+ put("note","修改仅保留在当前窗口","Edits stay in this tab");
+ put("footer","10 种方法 · 3 组场景","10 methods · 3 combinations");
+ put("manualText","请手动复制以下内容","Copy this text manually");
+ $("toast").hidden=true;filter();
+}
+async function copy(text,done){
+ $("manual").hidden=true;
+ let ok=false;
+ try{await navigator.clipboard.writeText(text);ok=true}catch{}
+ if(!ok){
+  const shadow=document.createElement("textarea");shadow.value=text;shadow.style.cssText="position:fixed;left:-300vw;top:0";
+  const focus=document.activeElement;document.body.append(shadow);shadow.select();
+  try{ok=document.execCommand("copy")}catch{}
+  shadow.remove();focus.focus({preventScroll:true});
+ }
+ if(!ok){
+  if(text===$("body").value){$("body").focus();$("body").select()}
+  else{$("manual").hidden=false;$("manualValue").value=text;$("manualValue").focus();$("manualValue").select()}
+ }
+ $("toast").textContent=ok?done:t("已选中，请手动复制","Text selected. Copy it manually.");
+ $("toast").hidden=false;clearTimeout(timer);timer=setTimeout(()=>$("toast").hidden=true,2600);
+}
+$("search").oninput=filter;$("smallMenu").onchange=e=>select(+e.target.value);
+$("zh").onclick=()=>{lang=0;render()};$("en").onclick=()=>{lang=1;render()};
+$("body").oninput=e=>{drafts[lang][current]=e.target.value;$("copy").disabled=!e.target.value.trim();resize()};
+$("reset").onclick=()=>{delete drafts[lang][current];display()};
+$("copy").onclick=()=>copy($("body").value,t("已复制，粘贴到 Codex 即可","Copied. Paste into Codex."));
+$("install").onclick=()=>copy("$skill-installer "+t("请安装 ","Install ")+"https://github.com/zihayi/poteto/tree/main/skills/"+key()+"/poteto",t("已复制中文安装指令，粘贴到 Codex 即可","English install prompt copied. Paste into Codex."));
+const step=d=>select(visible[(visible.indexOf(current)+d+visible.length)%visible.length]);
+$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
+window.addEventListener("resize",resize);
+render();
+</script>
+</body>
+</html>

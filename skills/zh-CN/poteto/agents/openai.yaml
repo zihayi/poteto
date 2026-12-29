@@ -1,0 +1,4 @@
+interface:
+  display_name: "土豆姐 · Poteto"
+  short_description: "用土豆姐的方法澄清需求、补齐术语、改进提示词并用实证验收任务"
+  default_prompt: "用 $poteto 帮我处理这个任务。先识别目标和验收标准，再按需澄清、执行和验证。"

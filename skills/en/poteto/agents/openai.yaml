@@ -1,0 +1,4 @@
+interface:
+  display_name: "Poteto"
+  short_description: "Clarify goals, refine prompts, and verify results"
+  default_prompt: "Use $poteto to identify the goal and success criteria, clarify what matters, then complete and verify the task."
