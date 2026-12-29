@@ -2,184 +2,161 @@
 
 # Poteto guide
 
-Poteto helps you turn a rough idea into a task with clear success criteria. You can ask Codex to refine a prompt, do the work, or check the result against evidence.
+“I’d like to take my parents out this weekend” is enough to start a conversation. If your AI assistant fills two days with activities, ask it to pause and ask you one question. It might turn out that what matters most is finding a place to sit every ten minutes along the walk.
 
-This guide translates a Chinese-language Codex workflow adapted from practices shared by Lauren Tan (@poteto). The method names below are plain-language cues. You can use the skill on its own, without installing pstack.
-
-## How to start
-
-Type `$poteto` followed by what you want. You can also ask for “Poteto mode,” ask Codex to interview you about your requirements, or use **Reframe** to find the right terms and **Sharpen** to refine a task. A coding, research, or learning question alone doesn't activate the skill.
-
-- **Give Codex a task.** With a request like `$poteto Fix this code`, Codex does the work and checks the result. For a complex task, it first summarizes the goal, key constraints, and how it will check success in a sentence or two. If you ask it to wait for confirmation, it waits.
-- **Ask for a specific deliverable.** If you want only a restatement, interview, prompt, lesson, plan, or review, Codex stops there. It treats quoted instructions, examples, and prompts to rewrite as source material. Ask it to “refine the prompt, then run it” to get a brief rewrite followed by the work itself.
-- **Type just `$poteto`.** Codex picks up a clear task from the conversation. If there isn't one, it asks one useful question to get you started. A draft, voice transcript, symptom, or description of the outcome you want is enough.
-- **Ask for help or templates.** Codex can draw on the [ten prompts](#ten-prompts-to-copy) and [three combinations](#three-ways-to-combine-methods) below. Ordinary tasks don't require loading the prompt library.
-
-## How Poteto works
-
-Codex starts with what you give it. It identifies the outcome, what counts as success or failure, what evidence to show, the known facts, and any boundaries it must respect. You don't need to fill out a form. Codex separates observations from possible explanations and checks what it can before asking you.
-
-Use whichever methods fit the task. You can combine them or use just one.
-
-### Clarify the goal
-
-| Method | What Codex does |
-| --- | --- |
-| **In your own words** | Restates what you want, what's getting in the way, and which assumptions could affect the conclusion. If you ask for a restatement only, it stops before suggesting solutions. |
-| **Interview** | Starts with your rough description. It asks one question at a time, waits for your answer, and follows up on decisions that would change the approach. It draws out how you decide, which sources you trust, how you check results, and which exceptions need your judgment. Once it has enough information, it writes a task brief. |
-| **Reframe** | Matches useful terms in Chinese and English to details in your observations, code, or samples. If several concepts fit, it suggests an observation or small test to tell them apart. When a related field offers a helpful analogy, it explains where the analogy breaks down. It then rewrites the request in terms that preserve your intent. |
-| **Sharpen** | Keeps your scope, format, and constraints intact. It fills in steps an expert would take that the original prompt left out, identifies primary sources or raw inputs, spells out methods, and gives you an independent way to check the result. It designs experiments for questions a test can settle and leaves subjective trade-offs to you. You get a prompt ready to copy. |
-
-Outside an interview or an agreed checkpoint, Codex pauses for a question only when the answer would materially change the outcome, what it's authorized to do, or an irreversible decision. It can make and disclose reasonable assumptions about low-risk details. If a premise is wrong, it explains the evidence.
-
-### Explore, learn, and verify
-
-| Method | What Codex does |
-| --- | --- |
-| **100x** | Looks for a large improvement in one metric you care about, including whether it can eliminate a step entirely. It preserves correctness and scope, measures before and after under the same conditions, and distinguishes a stretch goal from a requirement. If the goal is out of reach, it reports the measurements and the bottleneck. |
-| **Teach** | Starts with an intuitive explanation grounded in the example at hand. It explains what the concept is, how it works, and why it was designed that way, going deeper at your level. It shows how changing one condition changes the outcome and can give you a short exercise to check your understanding. |
-| **Arena** | Develops alternatives independently and judges each against the same success criteria, risks, and costs. When practical, it explores options in parallel and uses samples or prototypes to settle disagreements. It tells you whether separate agents worked independently or one model considered multiple perspectives. |
-| **Prove** | Tries to disprove the claim. It separates facts, inferences, and untested assumptions. For code, it checks behavior and regressions. For performance, it compares measurements under matching conditions. For research, it checks primary sources and whether the results can be recalculated. It shows key evidence, how to reproduce it, and what remains unverified and why. Inference, simulation, and a successful build alone don't establish that a real-world test passed. |
-| **Correct** | Looks for a common cause behind recurring mistakes. It first considers design changes or type constraints that remove the cause, then static checks and regression tests. It writes brief rules for decisions that still need human judgment. It checks that the safeguard catches a past failure and allows correct behavior. |
-| **Automate** | Maps the current steps, sources, and decision rules to the outcome you want. It considers what to remove, combine, run in parallel, or automate. It walks through a routine case and an exception, then explains how to give feedback and when a person should take over. A design-only request leaves scheduled tasks, global settings, and external systems untouched. |
-
-By default, Codex replies in your language and leads with the answer, rewrite, or completed work. When relevant, it includes key evidence, unresolved questions, and assumptions that could affect the result. It skips methods it didn't use.
+This guide adapts ideas shared by Lauren Tan (@poteto). **Pick a prompt, replace the text in brackets with your details, and paste it into your usual AI chat.** The three examples at the end are ready to try as written.
 
 ## Ten prompts to copy
-
-Replace bracketed text with your own details. If you've already shared the material, you can just type `$poteto` and say what you want done. When tailoring a prompt for you, Codex fills in details you've already provided.
 
 ### Get your idea across
 
 #### 1. Restate the goal
 
+After a long family group chat about a trip, it helps to see what everyone agreed on and which ideas are still up for discussion.
+
 ```text
-$poteto Restate my request in your own words and wait for my confirmation.
-What problem am I trying to solve, and what do I want to end up with?
-Separate the constraints I stated from the assumptions you're making.
-Hold off on doing the work.
+Restate this request in your own words. Hold off on suggesting solutions.
+[Paste your request or a conversation here.]
+What problem am I trying to solve, and what outcome do I want?
+List the constraints I stated separately from your assumptions. Wait for me to confirm.
 ```
 
-#### 2. Interview me
+#### 2. Ask the AI to interview you
+
+Want easier weeknight dinners? Start by figuring out whether the hard part is shopping, cooking, or deciding what to eat.
 
 ```text
-$poteto Interview me about this rough idea [paste your thoughts].
-Ask one question at a time. Start with the one that would most affect the
-outcome, then follow up based on my answer. Help me explain how I usually
-make decisions, which information I trust, how I check results, and when
-I need to step in. Once you have enough detail, write a task brief.
+I have a rough idea. [Share your thoughts.]
+Ask me the one question that would most affect the plan. Wait for my answer before asking the next one.
+Help me explain how I make decisions, which information I trust, how I judge success, and which exceptions need my input.
+Once you have enough detail, write a short brief covering the goal, constraints, and how to check the result.
 ```
 
-#### 3. Find the right terms with Reframe
+#### 3. Find the right terms
+
+Seeing rings around streetlights in night photos? Describe where the rings appear and when you see them. You can leave the cause open.
 
 ```text
-$poteto Reframe my request. I want [describe the effect or share a sample],
-but I don't know the technical term. Give me the terms in English and Chinese
-and explain them in plain language. If several concepts fit, tell me what
-to look for to tell them apart. Then rewrite my request using the best fit.
+I don't know what to call this. [Describe what you see or share a sample.]
+Suggest terms in English and Chinese. Explain in plain language which details each term fits.
+If several terms fit, tell me what to look for or what simple test could tell them apart.
+Then rewrite my description, keeping any uncertainty clear.
 ```
 
-#### 4. Refine a prompt with Sharpen
+#### 4. Refine a prompt
+
+“Help me pick a bookcase” leaves room for questions. Where will it go? How much depth will the baseboard take up? Will the cabinet doors open all the way?
 
 ```text
-$poteto Sharpen this prompt only [paste the original]. Keep the same scope.
-Identify any steps an expert would add, which primary sources or raw inputs
-they'd examine, what methods they'd use, and how someone else could check
-the result independently. Give me a revised prompt I can copy. Don't carry
-out the task in the prompt yet.
+Rewrite this prompt without carrying out the task inside it.
+[Paste the original prompt.]
+Keep the scope, constraints, and output format. Add any key steps an expert would take.
+Specify the original materials needed, the method to use, and how I can check the result independently.
+Mark missing inputs in brackets. Return only the revised prompt, ready to copy.
 ```
 
 ### Explore, learn, and verify
 
 #### 5. Set a stretch goal
 
+Sorting thousands of photos? Start by asking which ones you can skip processing altogether. Treat a hundredfold speedup as a target to explore and measure how far you get.
+
 ```text
-$poteto Can we improve [metric] by a factor of 100 while preserving
-[essential functionality or quality]? Measure the baseline first. Find the
-actual bottleneck and look for whole steps we could eliminate. Compare
-before and after using the same inputs, environment, and evaluation criteria.
-Report the measured improvement and what it cost.
+Can we make [task] 100 times faster while preserving [essential features or quality]?
+Measure the current speed, find the slowest part, and look for entire steps we could skip.
+Compare before and after using the same inputs, environment, and quality standards.
+Report the measured speedup, trade-offs, and remaining bottlenecks.
+If you can't run the test, list the inputs and steps I'd need. Leave the results blank.
 ```
 
-#### 6. Check a claim with Prove
+#### 6. Check a claim against evidence
+
+“An annual pass will definitely save me money.” Try last year's actual visit count, then see if the claim holds with a few fewer visits.
 
 ```text
-$poteto Check this claim [claim]. Trace it to the original evidence.
-Design the test most likely to disprove it and run it if feasible. Show
-data or sources I can check, explain how to reproduce the result, and say
-where the conclusion applies. Flag any gaps in the evidence.
+Help me check this claim. [State the claim and share any evidence you have.]
+Find the case most likely to disprove it. Check original records or primary sources where possible.
+Show the data, sources, or calculations I can review. Explain when the claim holds.
+Separate verified facts from inferences. If you can't check something, tell me what's missing and how to check it.
 ```
 
-#### 7. Teach me a concept
+#### 7. Learn a concept
+
+To explore the difference between the mean and the median, start with the rents for five homes on one street. Then swap one home for a mansion.
 
 ```text
-$poteto Teach me [topic]. I already understand [background]. Start with
-the example in front of us. Give me the intuition, then walk me through
-how it works, why it was designed this way, and what would happen if one
-condition changed. End with an exercise that asks me to apply the idea to
-a new situation. Don't reveal the answer yet.
+Teach me [concept]. I already understand [background].
+Start with a familiar everyday example. Give me the intuition, then walk me through how it works and why.
+Change one condition and show me how that affects the outcome.
+Give me one exercise in a new setting. Wait for my response before explaining the answer.
 ```
 
-#### 8. Compare approaches with Arena
+#### 8. Compare options
+
+Comparing a bike commute with a bus ride? Count the time spent finding a bike rack, waiting for the bus, and walking to the office.
 
 ```text
-$poteto Compare ways to solve [problem]. Set common evaluation criteria
-first, then develop each option independently. Where technical judgments
-differ, use a small experiment or sample to compare them if possible.
-Which option do you recommend, what evidence supports it, and when would
-you switch to another?
+I want to solve [problem]. What matters most to me is [constraints or preferences].
+Set common criteria first. Develop at least two distinct options independently, then compare results, costs, and risks.
+If it's a close call, run a small test if possible. Otherwise, tell me how to try it. Label any estimates.
+Recommend one option, explain why, and tell me what would make you switch.
 ```
 
-### Put experience to work
+### Make next time easier
 
-#### 9. Prevent a recurring mistake with Correct
+#### 9. Prevent a recurring mistake
+
+Still forgetting your charger even with a packing list? Think back to the last few times. Was it still plugged in beside the bed each time?
 
 ```text
-$poteto Help me prevent this recurring error [description or log].
-Find the common root cause. Within the scope of this task, prioritize
-design changes or automated checks that prevent a repeat. Test the fix
-against one real past failure and one valid case. List any decisions
-that still need human judgment.
+This keeps happening to me. [Describe the problem and share past examples.]
+Look for what the failures have in common. If the evidence is thin, ask for one key detail first.
+Look for a change that removes the cause or a check that catches the mistake early.
+Use one real past failure and one normal case to see whether the fix catches the error without raising a false alarm.
+Label any hypothetical walkthroughs and flag decisions that still need my judgment.
 ```
 
-#### 10. Improve a routine with Automate
+#### 10. Simplify a routine
+
+A shared grocery list could merge duplicate items automatically. If two people enter different quantities, should the list add them up or ask first?
 
 ```text
-$poteto Help me improve my workflow [goal and current steps]. Identify
-what we can remove, combine, run in parallel, or automate. Explain which
-source takes precedence when information conflicts, how to recover from
-failure, and when to bring me in. Walk through one routine case and one
-exception. For now, give me a plan only. Don't connect to external systems.
+Help me simplify this routine. [Describe the goal and your current steps.]
+Find steps we could remove, combine, do in parallel, or automate.
+Explain which source to trust when information conflicts, how to recover from mistakes, and when to involve me.
+Walk through one typical case and one exception. Label any examples you make up.
+Give me a plan only. Don't connect to external systems or carry out the plan.
 ```
 
 ## Three ways to combine methods
 
-### Research · Reframe and Sharpen
+### Research · Turn an idea into a testable question
 
 ```text
-$poteto Use Reframe, then Sharpen. Turn this research idea into a testable
-question. Specify the variables, controls, raw data, and potential
-counterexamples. Keep the same sampling boundaries and don't invent results.
+I want to study whether students in my class focus better when they turn off phone notifications during evening study sessions.
+Define “focus better” in terms of something I can observe and record. Then write a testable research question.
+Limit the study to my class. Design a controlled experiment and list the factors to control, the raw data to collect, and results that could disprove the idea.
+Flag any missing details. Give me a study plan only. Don't invent data or conclusions.
 ```
 
 ### Debugging · Reproduce, fix, and verify
 
 ```text
-$poteto Diagnose and fix UART packet loss under heavy load. Keep the protocol
-and baud rate unchanged. Find the conditions that reproduce the issue,
-then fix it and run regression tests. Report host tests, simulations, and
-tests on the target board separately. If you can't test on the board, give
-me the shortest set of steps to verify the fix there.
+My device drops packets over its serial port (UART) under heavy load. Help me diagnose and fix it without changing the protocol or baud rate.
+If you don't have the code or logs yet, tell me which snippets and records you need most.
+Once you have them, find the conditions that reproduce the problem, propose a fix, and run regression tests before and after if possible.
+Report host tests, simulations, and tests on the actual board separately. Mark anything you couldn't test as unverified and give me the shortest steps to check it.
 ```
 
-### Learning · Interview and Teach
+### Learning · Start with what you know and work through an example
 
 ```text
-$poteto Interview me first to find out what I already know. Then use a
-practical example to teach me how to tell a mutex from a semaphore. End
-with one true-or-false question to check my understanding.
+I want to learn how to tell whether buying a larger pack saves money. Ask me one question to check whether I know how to calculate a unit price. Wait for my answer.
+Use two tubs of yogurt as an example. The small tub costs 8 yuan for 400 grams. The large one costs 16 yuan for 1 kilogram.
+Show me how to compare prices per 100 grams. Suppose I finish the small tub but only eat 600 grams of the large one and throw the rest away. Which costs less per 100 grams I actually eat?
+End with one true-or-false question about a different product. Wait for my answer before explaining.
 ```
 
 ## Sources
 
-These examples draw on Lauren Tan's [article on automation](https://www.linkedin.com/pulse/automate-anything-grok-bot-lauren-tan-ypvrc), the [pstack prompt guide](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/02-poteto-mode.md), [examples of verification and error correction](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/10-recipes-and-pitfalls.md), and her [post on stretch goals](https://x.com/poteto/status/2126754224843473374). This page translates the local Chinese adaptation. You don't need to open these links to use the skill.
+This guide independently adapts Lauren Tan's [article on automation](https://www.linkedin.com/pulse/automate-anything-grok-bot-lauren-tan-ypvrc), the [pstack prompt guide](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/02-poteto-mode.md), [examples of verification and error correction](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/10-recipes-and-pitfalls.md), and her [post on stretch goals](https://x.com/poteto/status/2126754224843473374).

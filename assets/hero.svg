@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
      width="1440" height="410" viewBox="0 0 1440 410" role="img" aria-labelledby="title desc">
   <title id="title">Poteto — From intent to evidence.</title>
-  <desc id="desc">A Codex skill. A little golden potato in round glasses holds a terminal and a checked report.</desc>
+  <desc id="desc">An AI prompt library. A little golden potato in round glasses holds a speech bubble and a checked report.</desc>
   <defs>
     <linearGradient id="night" x2="1" y2=".38">
       <stop stop-color="#13162f"/>
@@ -70,8 +70,8 @@
     <!-- Wordmark -->
     <g transform="translate(94 53)">
       <rect width="40" height="40" rx="12" fill="url(#mint)"/>
-      <path d="M10 12 18 20 10 28M21 28H30" fill="none" stroke="#161c39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-      <text x="58" y="28" fill="#83f4d9" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="22" letter-spacing="4.3">CODEX SKILL</text>
+      <path d="M12 10H28Q31 10 31 13V24Q31 27 28 27H19L12 32V27Q9 27 9 24V13Q9 10 12 10ZM15 16H25M15 21H21" fill="none" stroke="#161c39" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+      <text x="58" y="28" fill="#83f4d9" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="22" letter-spacing="4.3">AI PROMPT LIBRARY</text>
     </g>
     <g transform="translate(94 122)" fill="#fff9eb" aria-label="Poteto">
       <path fill-rule="evenodd" d="M4 0H60C94 0 114 19 114 50S94 101 60 101H34V140Q34 143 31 143H3Q0 143 0 140V4Q0 0 4 0ZM34 29V72H58C72 72 80 64 80 50S72 29 58 29Z"/>
@@ -140,16 +140,17 @@
       <path d="M-16 49C-10 64 10 64 16 49" fill="none" stroke="#1a203c" stroke-width="6.5" stroke-linecap="round"/>
     </g>
 
-    <!-- Terminal -->
+    <!-- Chat -->
     <g transform="translate(846 204) rotate(-10)" stroke-linejoin="round" stroke-linecap="round">
       <rect x="-76" y="-54" width="152" height="117" rx="19" fill="#111835" stroke="#111835" stroke-width="7"/>
       <rect x="-76" y="-60" width="152" height="117" rx="19" fill="url(#console)" stroke="#111835" stroke-width="7"/>
       <rect x="-71" y="-55" width="142" height="107" rx="14" fill="none" stroke="#91a1e6" stroke-width="3"/>
-      <path d="M-70-26H70" stroke="#91a1e6" stroke-width="2.5"/>
-      <circle cx="-53" cy="-40" r="4.6" fill="#ff957e"/>
-      <circle cx="-38" cy="-40" r="4.6" fill="#ffda77"/>
-      <circle cx="-23" cy="-40" r="4.6" fill="#77f2d4"/>
-      <path d="M-36-5-14 13-36 31M0 31H31" fill="none" stroke="#89ffe1" stroke-width="9"/>
+      <path d="M-40-34H40Q53-34 53-21V10Q53 23 40 23H-4L-30 41V23H-40Q-53 23-53 10V-21Q-53-34-40-34Z" fill="url(#mint)" stroke="#161c38" stroke-width="5"/>
+      <g fill="#1d2650">
+        <circle cx="-25" cy="-5" r="6.5"/>
+        <circle cy="-5" r="6.5"/>
+        <circle cx="25" cy="-5" r="6.5"/>
+      </g>
     </g>
 
     <!-- Checked report -->

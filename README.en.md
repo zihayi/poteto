@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero.svg" width="100%" alt="Poteto · A Codex skill. From intent to evidence.">
+  <img src="assets/hero.svg" width="100%" alt="Poteto · A bilingual AI prompt library">
 </p>
 
 <p align="center">
@@ -7,68 +7,64 @@
 </p>
 
 <p align="center">
-  <a href="#install-in-codex">Install the skill</a> &nbsp; · &nbsp;
-  <a href="https://github.com/zihayi/poteto/raw/refs/heads/main/Poteto.html">Download the offline library</a> &nbsp; · &nbsp;
-  <a href="docs/guide.en.md">Read the guide</a>
+  <a href="#try-this-first">Try a prompt</a> &nbsp; · &nbsp;
+  <a href="docs/guide.en.md">10 methods &amp; 3 examples</a> &nbsp; · &nbsp;
+  <a href="https://github.com/zihayi/poteto/raw/refs/heads/main/Poteto.html">Download the offline library</a>
 </p>
 
-**Poteto is a Codex skill that turns rough ideas into tasks with clear success criteria.** Start with a voice transcript, a symptom, or a draft. Ask Codex to interview you one question at a time, write a brief for a teammate, or do the work and show you how to verify it.
+**Poteto is a collection of prompts and a practical guide to working with AI, in English and Chinese.** Ask AI to interview you when an idea is still taking shape. Once you have an answer, ask what evidence would change it. Paste a prompt into your preferred AI chat to get started. No installation required.
 
-## Install in Codex
-
-Paste this line into **Codex chat** to install the English version.
+## Try this first
 
 ```text
-$skill-installer Install https://github.com/zihayi/poteto/tree/main/skills/en/poteto
+My weekly update takes two hours to write. I want to cut that to one hour
+while keeping the information my team needs to make decisions.
+Hold off on suggesting a template. Interview me one question at a time.
+Wait for each answer, then ask what would most affect the plan.
+Once we know what I can skip and what needs my approval, walk me through
+the new process using an example from last week.
 ```
 
-Once the installation finishes, **start a new Codex chat** and try this prompt.
+A useful first question might be “What decision did someone make after reading last week's update?” Working back from that decision helps you choose which details to keep.
 
-```text
-$poteto I want to cut the time I spend writing weekly updates in half.
-Interview me one question at a time. Find out what I need to approve
-personally, then suggest a shorter process.
-```
+## What to ask next
 
-> [!TIP]
-> The English and [Chinese](README.md#安装到-codex) versions share the name `$poteto`. Install just one. Both reply in your language by default.
+| When you're stuck | Try asking |
+| --- | --- |
+| A long chat has drifted off track | Restate the problem in your own words. Separate the limits I gave you from the assumptions you made. |
+| You can picture the effect but can't name it | Suggest a few terms in English and Chinese. Show how to tell them apart with an example, then rewrite my request. |
+| An answer sounds convincing but is hard to check | What evidence would most likely disprove your conclusion? Check what you can and tell me what's missing. |
+| Two options look equally good | Compare both options on the same real case. What change would make you switch your recommendation? |
 
-## One bug, two ways to ask
-
-**Hand it off to a teammate** · Get a prompt you can send
-
-```text
-$poteto I clicked Save and nothing seemed to happen. After three clicks,
-I saw three identical orders. Use Reframe and Sharpen to write a debugging
-prompt for a teammate. Explain how to tell whether the page shows one order
-three times or the system created three orders. Include acceptance criteria.
-Keep it under 80 words. Leave the code untouched.
-```
-
-**Fix it in this project** · Get a patch and test results
-
-```text
-$poteto Reproduce the three identical orders I see after clicking Save
-three times in a test environment. Compare request logs and order IDs,
-find the cause, and fix it. Add regression tests and show the results
-before and after. Repeated clicks should create one order, and I should
-still be able to place a second order intentionally.
-```
-
-The [full guide](docs/guide.en.md) also shows how to turn a research idea into a testable question, diagnose UART packet loss, and learn when to use a mutex or a semaphore.
+[Read the full guide](docs/guide.en.md) to turn an observation into a research question, investigate dropped UART packets, or decide whether buying in bulk saves money.
 
 ## Offline prompt library
 
 **[Download Poteto.html](https://github.com/zihayi/poteto/raw/refs/heads/main/Poteto.html)** &nbsp; · &nbsp; [Download the entire project as a ZIP](https://github.com/zihayi/poteto/archive/refs/heads/main.zip)
 
-Save `Poteto.html` and double-click it to open it in your browser. If you downloaded the ZIP, extract it first and open `Poteto.html` in the top-level folder.
+Save `Poteto.html` and double-click it to open it in your browser. Switch languages, search, edit, and copy all 13 templates. The page runs locally. Edits stay in the current tab until you close or reload it. When you're ready, paste the prompt into the AI chat of your choice.
 
-One file includes **10 prompts and 3 ways to combine them** in English and Chinese. Switch languages, search, edit a prompt, and copy it with one click. The page runs locally without a server and keeps everything you type on your device.
+![The Poteto offline prompt library in English](assets/preview-en.png)
 
-![The English offline library with prompt search, editing, and copying](assets/preview-en.png)
+## Optional tools
+
+<details>
+<summary><strong>Use the <code>$poteto</code> shortcut in Codex</strong></summary>
+
+Paste this line into Codex to install the English version.
+
+```text
+$skill-installer Install https://github.com/zihayi/poteto/tree/main/skills/en/poteto
+```
+
+In a new chat, try `$poteto Interview me about cutting the time I spend on weekly updates in half.`
+
+The English and [Chinese](README.md#可选工具) versions share a name. Install either one. Both reply in your language by default.
+
+</details>
 
 ## Credits
 
-Poteto is an independent adaptation for Codex of techniques shared by Lauren Tan (@poteto). The skill runs without pstack.
+This independent project adapts approaches to working with AI shared by Lauren Tan ([@poteto](https://x.com/poteto)). The prompts and examples are adaptations in both languages.
 
-[pstack prompt guide](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/02-poteto-mode.md) · [Verification and error correction](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/10-recipes-and-pitfalls.md) · [Automation article](https://www.linkedin.com/pulse/automate-anything-grok-bot-lauren-tan-ypvrc) · [Stretch goals](https://x.com/poteto/status/2126754224843473374)
+[Automation article](https://www.linkedin.com/pulse/automate-anything-grok-bot-lauren-tan-ypvrc) · [pstack prompt guide](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/02-poteto-mode.md) · [Verification and error correction](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/10-recipes-and-pitfalls.md) · [Stretch goals](https://x.com/poteto/status/2126754224843473374)

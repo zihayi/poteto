@@ -28,7 +28,7 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,3.5vw,45px);font-weight:750;line-hei
 :lang(en) h1{letter-spacing:-1.7px}
 .hero p{font-size:16px;color:#d4dcfa;margin-bottom:24px;max-width:62%}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:11px;padding:11px 19px;font-size:14px;font-weight:650;line-height:1.5}
-.install{color:#1b2143;background:#ffda7c}.install:hover{background:#ffe6a6}
+.explore{color:#1b2143;background:#ffda7c}.explore:hover{background:#ffe6a6}
 .guide{color:#f1f3ff;margin-left:1px}.guide:hover{background:#ffffff14;color:white}.guide .icon{width:15px}
 .layout{display:grid;grid-template-columns:298px minmax(0,1fr);gap:24px;align-items:start;margin:26px 0 34px}
 .panel{background:white;border:1px solid var(--line);border-radius:21px;box-shadow:0 5px 18px rgba(39,45,81,.035)}
@@ -80,7 +80,7 @@ footer a{font-weight:650}footer a:hover{text-decoration:underline}
  .kicker{font-size:10px;gap:7px}.kicker .icon{width:18px;height:18px}
  h1{max-width:65%;font-size:24px;letter-spacing:-.7px;text-wrap:balance;line-height:1.3;margin:11px 0 12px}
  :lang(en) h1{letter-spacing:-.5px}.hero p{max-width:100%;font-size:13px;margin-bottom:14px}
- .hero .row{gap:6px}.guide{padding-left:10px;padding-right:6px}.btn{font-size:13px;gap:6px;padding-top:10px;padding-bottom:10px}.install{padding-left:12px;padding-right:12px}
+ .hero .row{gap:6px}.guide{padding-left:10px;padding-right:6px}.btn{font-size:13px;gap:6px;padding-top:10px;padding-bottom:10px}.explore{padding-left:12px;padding-right:12px}
  .choice{grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);gap:8px}#smallMenu{font-size:13px;padding:10px 6px}.find input{font-size:13px}
  .find{padding:0 9px;gap:6px}article{padding:19px 16px;border-radius:17px}h2{font-size:20px}#symbol{display:none}#sub{font-size:10px}#detail{gap:0}
  .number{display:none}.control{width:29px;height:29px}.step{gap:6px}#why{font-size:14px;margin:12px 0 15px}
@@ -93,7 +93,7 @@ footer a{font-weight:650}footer a:hover{text-decoration:underline}
  .hero>svg{max-height:132px}
  .hero .guide{padding:8px 3px 8px 7px}
  .hero .guide .icon{width:13px}
- .hero a,.install{white-space:nowrap}
+ .hero a,.explore{white-space:nowrap}
 }
 @media(max-width:395px){
  .hero:lang(en) .btn{font-size:12px;padding-left:7px;padding-right:7px}
@@ -103,6 +103,12 @@ footer a{font-weight:650}footer a:hover{text-decoration:underline}
  .actions{display:grid;grid-template-columns:1fr}
  .note{justify-content:center;order:2}
 }
+#library{scroll-margin-top:18px}
+#install{font-size:13px;gap:6px;padding:6px 0}
+#install:hover{color:var(--blue)}
+#install .icon{width:15px}
+@media(max-width:850px){footer.row{flex-wrap:wrap;justify-content:center;column-gap:18px!important}}
+@media(max-width:600px){footer.row{flex-direction:column}}
 </style>
 </head>
 <body>
@@ -236,16 +242,17 @@ footer a{font-weight:650}footer a:hover{text-decoration:underline}
       <path d="M-16 49C-10 64 10 64 16 49" fill="none" stroke="#1a203c" stroke-width="6.5" stroke-linecap="round"/>
     </g>
 
-    <!-- Terminal -->
+    <!-- Chat -->
     <g transform="translate(846 204) rotate(-10)" stroke-linejoin="round" stroke-linecap="round">
       <rect x="-76" y="-54" width="152" height="117" rx="19" fill="#111835" stroke="#111835" stroke-width="7"/>
       <rect x="-76" y="-60" width="152" height="117" rx="19" fill="url(#console)" stroke="#111835" stroke-width="7"/>
       <rect x="-71" y="-55" width="142" height="107" rx="14" fill="none" stroke="#91a1e6" stroke-width="3"/>
-      <path d="M-70-26H70" stroke="#91a1e6" stroke-width="2.5"/>
-      <circle cx="-53" cy="-40" r="4.6" fill="#ff957e"/>
-      <circle cx="-38" cy="-40" r="4.6" fill="#ffda77"/>
-      <circle cx="-23" cy="-40" r="4.6" fill="#77f2d4"/>
-      <path d="M-36-5-14 13-36 31M0 31H31" fill="none" stroke="#89ffe1" stroke-width="9"/>
+      <path d="M-40-34H40Q53-34 53-21V10Q53 23 40 23H-4L-30 41V23H-40Q-53 23-53 10V-21Q-53-34-40-34Z" fill="url(#mint)" stroke="#161c38" stroke-width="5"/>
+      <g fill="#1d2650">
+        <circle cx="-25" cy="-5" r="6.5"/>
+        <circle cy="-5" r="6.5"/>
+        <circle cx="25" cy="-5" r="6.5"/>
+      </g>
     </g>
 
     <!-- Checked report -->
@@ -266,13 +273,13 @@ footer a{font-weight:650}footer a:hover{text-decoration:underline}
   </g>
 </svg>
 
-  <div class="kicker row"><span data-icon="terminal"></span>CODEX SKILL</div>
+  <div class="kicker row"><span data-icon="interview"></span>AI PROMPT LIBRARY</div>
   <h1 id="title"></h1><p id="intro"></p>
-  <div class="row"><button class="btn install" id="install"><span data-icon="download"></span><span id="installText"></span></button>
+  <div class="row"><button class="btn explore" id="explore"><span data-icon="search"></span><span id="exploreText"></span></button>
    <a class="btn guide" id="guide" target="_blank" rel="noreferrer"><span id="guideText"></span><span data-icon="external"></span></a></div>
  </section>
  <div id="manual" hidden><label><span id="manualText"></span><input readonly id="manualValue"></label></div>
- <div class="layout">
+ <div class="layout" id="library">
   <aside class="panel">
    <div class="choice">
     <label class="row find"><span data-icon="search"></span><input type="search" autocomplete="off" id="search"></label>
@@ -296,45 +303,45 @@ footer a{font-weight:650}footer a:hover{text-decoration:underline}
   </article>
  </div>
 </main>
-<footer class="wrap row split"><span>Poteto &nbsp;·&nbsp; <span id="footer"></span></span><a href="https://github.com/cursor/plugins/tree/main/pstack" target="_blank" rel="noreferrer">Inspired by Lauren Tan &amp; pstack ↗</a></footer>
+<footer class="wrap row split"><span>Poteto &nbsp;·&nbsp; <span id="footer"></span></span><button id="install" class="row"><span data-icon="copy"></span><span id="installText"></span></button><a href="https://github.com/cursor/plugins/tree/main/pstack" target="_blank" rel="noreferrer">Inspired by Lauren Tan &amp; pstack ↗</a></footer>
 <div id="toast" role="status" hidden></div>
 <script>
 "use strict";
 const prompts=[
   [
-    "$poteto 只复述，先别动手。\n用自己的话讲讲我想解决什么问题、希望最终得到什么。\n把我明确说过的限制和你推测的前提分开，等我确认。",
-    "$poteto 采访我。\n我有一段还没理顺的想法 [贴原话]。\n每次只问一个最影响结果的问题，根据回答继续。\n帮我说清平时怎样做决定、相信哪些信息、怎么检查结果、什么情况需要我介入。\n信息够了就写成任务说明。",
-    "$poteto 补词。\n我想要的效果是 [描述现象或给样本]，不知道专业上叫什么。\n给我对应的中英文术语，用大白话解释。\n几个概念都像时，告诉我看哪里能分辨。\n最后用最贴切的词重写需求。",
-    "$poteto 只打磨这段提示词 [原文]。\n不扩大范围。\n指出专家会补做什么、会看哪些原始材料、采用什么具体方法，以及如何独立验收。\n输出能直接复制的新版提示词，暂不执行里面的任务。",
-    "$poteto 挑战一下 [指标] 能否提升 100 倍。\n保持 [不可牺牲的功能或质量]。\n先测当前水平，找真正的瓶颈，考虑有没有整段工作可以省掉。\n用相同输入、环境和评价标准比较，报告实际提升和代价。",
-    "$poteto 验证这个结论 [结论]。\n找到原始依据，设计最可能推翻它的检查并在可行时实际执行。\n给出可复核的数据或出处、复现步骤和适用边界。\n把证据不足的地方标出来。",
-    "$poteto 教我 [主题]。\n我已经懂 [基础]。\n从眼前这个例子出发，先解释直觉，再带我走一遍它怎样工作、为什么这么设计、换个条件会怎样。\n最后出一道迁移练习，先别公布答案。",
-    "$poteto 比选解决 [问题] 的不同办法。\n先定统一的评价标准，再独立提出候选。\n对有争议的技术判断，尽量用小实验或样品比较。\n说明你推荐哪个、根据是什么、什么条件下应该换另一个。",
-    "$poteto 防复发。\n这个错误 [描述或日志] 已发生多次。\n找出共同根因，在本次任务范围内优先用结构或自动检查防止再犯。\n用一个真实旧例和一个正确用例验证，列出仍需人工判断的地方。",
-    "$poteto 优化流程。\n我平时这样完成 [目标和现有步骤]。\n找出能省掉、合并、并行或自动化的部分。\n说明冲突信息以什么为准、失败后如何恢复、何时要找我。\n用正常案例和例外各试一次。\n先给方案，不接入外部系统。",
-    "$poteto 先补词再深化。\n把这段研究设想改写成可检验的研究问题，明确变量、对照、原始数据和可能的反例。\n保留样本范围，不替我编写实验结果。",
-    "$poteto 排查并修复 UART 高负载丢包。\n保留协议和波特率，先找复现条件，再修复并做回归验证。\n把主机测试、仿真和上板证据分开，无法上板时给出最短验证步骤。",
-    "$poteto 先采访我了解基础，再用一个实际例子教我如何区分互斥锁和信号量，最后给我一道判断题检验理解。"
+    "请用自己的话复述这段需求，先别给方案。\n[贴上原话或聊天记录]\n我想解决什么问题，最后希望得到什么？\n把我明确说过的限制和你的推测分开列出，等我确认。",
+    "我有个还没想清楚的主意。[写下大致想法]\n请先问我一个最能影响方案的问题，等我回答后再追问。\n帮我理清平时怎么做决定、哪些信息可信、怎样才算做好，以及哪些例外要我拿主意。\n信息够了就把目标、限制和验收方法写成一段任务说明。",
+    "我不知道这种现象叫什么。[描述现象或附上样本]\n请给出可能对应的中英文术语，用日常语言解释它们和哪些细节吻合。\n如果有几种可能，告诉我怎么通过观察或简单测试来区分它们。\n最后帮我重写这段描述，保留还不能确定的地方。",
+    "请只改写这段提示词，先别执行里面的任务。\n[贴上原提示词]\n保留原来的范围、限制和输出格式，补上专家会考虑的关键步骤。\n写清需要哪些原始资料、具体怎么做，以及我能怎样独立核对结果。\n缺少的资料用方括号标出。只返回可直接复制的新版提示词。",
+    "我想把[任务]的处理速度提高到现在的 100 倍，同时保证[必须保留的功能或质量]。\n先测当前速度，找出最费时的环节，看看有没有整步可以省掉。\n用相同的输入、环境和质量标准比较前后表现，报告实测提升、代价和剩余瓶颈。\n如果无法实测，请列出所需材料和测试步骤，暂不填写结果。",
+    "请帮我检验这个说法。[写下结论，附上手头的依据]\n找出最可能推翻它的情况，尽量用原始记录或一手来源核查。\n列出我能复核的数据、出处或计算步骤，说明结论在什么条件下成立。\n把已核实的事实和推断分开。缺证据或无法检查时，告诉我还缺什么、怎么查。",
+    "请教我[概念]，我已经懂[已有基础]。\n从一个我熟悉的日常例子讲起，先说直觉，再一步步解释它怎么起作用、为什么。\n改变一个条件，带我看看结果会怎么变。\n最后换个场景出一道练习题，等我回答再讲答案。",
+    "我想解决[问题]，最在意[限制或偏好]。\n请先定一套共同标准，再分别想出至少两种不同的做法，逐项比较效果、成本和风险。\n难分高下时，能做小测试就做，做不了就告诉我怎么试。把估计值标出来。\n推荐一种做法，说明依据，以及什么条件下你会改选另一种。",
+    "我反复遇到这个问题。[描述问题，附上过去出错的例子]\n请找出几次出错的共同点。证据不足时先问我要一个关键细节。\n优先考虑能消除诱因的改动，或能及时发现错误的检查办法。\n用一次真实失误和一次正常情况，检验新办法能否拦住错误又不误报。\n注明哪些只是推演，哪些地方仍要我判断。",
+    "我想简化这件事。[写下目标和现在的步骤]\n请找出能省掉、合并、同时做或自动完成的部分。\n说明信息冲突时以什么为准，出了错怎么恢复，什么时候需要我介入。\n用一个常见情况和一个例外分别演示新流程。自拟的例子请标明。\n先给方案，不连接外部系统，也不替我执行。",
+    "我想研究我们班的同学晚自习时关掉手机通知，会不会更专注。\n请先把“更专注”改写成能实际观察和记录的指标，再写出一个可检验的研究问题。\n把研究对象限定在本班，设计对照实验，列出需要控制的因素、要采集的原始数据和可能推翻猜想的结果。\n如果缺少关键信息，请标出待确认项。只写研究方案，不编造数据或结论。",
+    "我的设备在高负载下通过串口（UART）传输时会丢包。请帮我排查并修复，保持协议和波特率不变。\n如果还没拿到代码或日志，先告诉我最需要哪段代码、哪些记录。\n有了材料后，先找出复现条件，再给出修复方案，能运行时做修复前后的回归测试。\n分别报告主机测试、仿真和实际板卡测试的结果。没做的标为未验证，并给我最短的验证步骤。",
+    "我想学会判断买大包装到底省不省钱。先问我一个问题，了解我会不会算单价，等我回答再继续。\n用两盒酸奶举例。小盒 400 克卖 8 元，大盒 1 千克卖 16 元。\n先教我比较每 100 克的价格。假如小盒能吃完，大盒只能吃掉 600 克，剩下的都要扔掉，按实际吃到的量算哪盒更划算？\n最后换一种商品出一道判断题，等我回答再解释。"
   ],
   [
-    "$poteto Restate my request in your own words and wait for my confirmation. What problem am I trying to solve, and what do I want to end up with? Separate the constraints I stated from the assumptions you're making. Hold off on doing the work.",
-    "$poteto Interview me about this rough idea [paste your thoughts]. Ask one question at a time. Start with the one that would most affect the outcome, then follow up based on my answer. Help me explain how I usually make decisions, which information I trust, how I check results, and when I need to step in. Once you have enough detail, write a task brief.",
-    "$poteto Reframe my request. I want [describe the effect or share a sample], but I don't know the technical term. Give me the terms in English and Chinese and explain them in plain language. If several concepts fit, tell me what to look for to tell them apart. Then rewrite my request using the best fit.",
-    "$poteto Sharpen this prompt only [paste the original]. Keep the same scope. Identify any steps an expert would add, which primary sources or raw inputs they'd examine, what methods they'd use, and how someone else could check the result independently. Give me a revised prompt I can copy. Don't carry out the task in the prompt yet.",
-    "$poteto Can we improve [metric] by a factor of 100 while preserving [essential functionality or quality]? Measure the baseline first. Find the actual bottleneck and look for whole steps we could eliminate. Compare before and after using the same inputs, environment, and evaluation criteria. Report the measured improvement and what it cost.",
-    "$poteto Check this claim [claim]. Trace it to the original evidence. Design the test most likely to disprove it and run it if feasible. Show data or sources I can check, explain how to reproduce the result, and say where the conclusion applies. Flag any gaps in the evidence.",
-    "$poteto Teach me [topic]. I already understand [background]. Start with the example in front of us. Give me the intuition, then walk me through how it works, why it was designed this way, and what would happen if one condition changed. End with an exercise that asks me to apply the idea to a new situation. Don't reveal the answer yet.",
-    "$poteto Compare ways to solve [problem]. Set common evaluation criteria first, then develop each option independently. Where technical judgments differ, use a small experiment or sample to compare them if possible. Which option do you recommend, what evidence supports it, and when would you switch to another?",
-    "$poteto Help me prevent this recurring error [description or log]. Find the common root cause. Within the scope of this task, prioritize design changes or automated checks that prevent a repeat. Test the fix against one real past failure and one valid case. List any decisions that still need human judgment.",
-    "$poteto Help me improve my workflow [goal and current steps]. Identify what we can remove, combine, run in parallel, or automate. Explain which source takes precedence when information conflicts, how to recover from failure, and when to bring me in. Walk through one routine case and one exception. For now, give me a plan only. Don't connect to external systems.",
-    "$poteto Use Reframe, then Sharpen. Turn this research idea into a testable question. Specify the variables, controls, raw data, and potential counterexamples. Keep the same sampling boundaries and don't invent results.",
-    "$poteto Diagnose and fix UART packet loss under heavy load. Keep the protocol and baud rate unchanged. Find the conditions that reproduce the issue, then fix it and run regression tests. Report host tests, simulations, and tests on the target board separately. If you can't test on the board, give me the shortest set of steps to verify the fix there.",
-    "$poteto Interview me first to find out what I already know. Then use a practical example to teach me how to tell a mutex from a semaphore. End with one true-or-false question to check my understanding."
+    "Restate this request in your own words. Hold off on suggesting solutions.\n[Paste your request or a conversation here.]\nWhat problem am I trying to solve, and what outcome do I want?\nList the constraints I stated separately from your assumptions. Wait for me to confirm.",
+    "I have a rough idea. [Share your thoughts.]\nAsk me the one question that would most affect the plan. Wait for my answer before asking the next one.\nHelp me explain how I make decisions, which information I trust, how I judge success, and which exceptions need my input.\nOnce you have enough detail, write a short brief covering the goal, constraints, and how to check the result.",
+    "I don't know what to call this. [Describe what you see or share a sample.]\nSuggest terms in English and Chinese. Explain in plain language which details each term fits.\nIf several terms fit, tell me what to look for or what simple test could tell them apart.\nThen rewrite my description, keeping any uncertainty clear.",
+    "Rewrite this prompt without carrying out the task inside it.\n[Paste the original prompt.]\nKeep the scope, constraints, and output format. Add any key steps an expert would take.\nSpecify the original materials needed, the method to use, and how I can check the result independently.\nMark missing inputs in brackets. Return only the revised prompt, ready to copy.",
+    "Can we make [task] 100 times faster while preserving [essential features or quality]?\nMeasure the current speed, find the slowest part, and look for entire steps we could skip.\nCompare before and after using the same inputs, environment, and quality standards.\nReport the measured speedup, trade-offs, and remaining bottlenecks.\nIf you can't run the test, list the inputs and steps I'd need. Leave the results blank.",
+    "Help me check this claim. [State the claim and share any evidence you have.]\nFind the case most likely to disprove it. Check original records or primary sources where possible.\nShow the data, sources, or calculations I can review. Explain when the claim holds.\nSeparate verified facts from inferences. If you can't check something, tell me what's missing and how to check it.",
+    "Teach me [concept]. I already understand [background].\nStart with a familiar everyday example. Give me the intuition, then walk me through how it works and why.\nChange one condition and show me how that affects the outcome.\nGive me one exercise in a new setting. Wait for my response before explaining the answer.",
+    "I want to solve [problem]. What matters most to me is [constraints or preferences].\nSet common criteria first. Develop at least two distinct options independently, then compare results, costs, and risks.\nIf it's a close call, run a small test if possible. Otherwise, tell me how to try it. Label any estimates.\nRecommend one option, explain why, and tell me what would make you switch.",
+    "This keeps happening to me. [Describe the problem and share past examples.]\nLook for what the failures have in common. If the evidence is thin, ask for one key detail first.\nLook for a change that removes the cause or a check that catches the mistake early.\nUse one real past failure and one normal case to see whether the fix catches the error without raising a false alarm.\nLabel any hypothetical walkthroughs and flag decisions that still need my judgment.",
+    "Help me simplify this routine. [Describe the goal and your current steps.]\nFind steps we could remove, combine, do in parallel, or automate.\nExplain which source to trust when information conflicts, how to recover from mistakes, and when to involve me.\nWalk through one typical case and one exception. Label any examples you make up.\nGive me a plan only. Don't connect to external systems or carry out the plan.",
+    "I want to study whether students in my class focus better when they turn off phone notifications during evening study sessions.\nDefine “focus better” in terms of something I can observe and record. Then write a testable research question.\nLimit the study to my class. Design a controlled experiment and list the factors to control, the raw data to collect, and results that could disprove the idea.\nFlag any missing details. Give me a study plan only. Don't invent data or conclusions.",
+    "My device drops packets over its serial port (UART) under heavy load. Help me diagnose and fix it without changing the protocol or baud rate.\nIf you don't have the code or logs yet, tell me which snippets and records you need most.\nOnce you have them, find the conditions that reproduce the problem, propose a fix, and run regression tests before and after if possible.\nReport host tests, simulations, and tests on the actual board separately. Mark anything you couldn't test as unverified and give me the shortest steps to check it.",
+    "I want to learn how to tell whether buying a larger pack saves money. Ask me one question to check whether I know how to calculate a unit price. Wait for my answer.\nUse two tubs of yogurt as an example. The small tub costs 8 yuan for 400 grams. The large one costs 16 yuan for 1 kilogram.\nShow me how to compare prices per 100 grams. Suppose I finish the small tub but only eat 600 grams of the large one and throw the rest away. Which costs less per 100 grams I actually eat?\nEnd with one true-or-false question about a different product. Wait for my answer before explaining."
   ]
 ];
 const $=id=>document.getElementById(id);
 const shapes={
- terminal:"M4 5l7 7-7 7m9 0h7",download:"M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4",external:"M5 19 19 5M7 5h12v12",
+ external:"M5 19 19 5M7 5h12v12",
  search:"M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0m-2.2 5.3L21 21",edit:"m15 5 4 4m-15 11 5-1L21 7l-4-4L5 15z",
  reset:"M4 10a8.2 8.2 0 1 1 2 8M4 4v6h6",lock:"M7 10V7a5 5 0 0 1 10 0v3m-12 0h14v11H5zm7 4v3",
  copy:"M8 8h13v13H8zM16 5V3H3v13h2",prev:"m15 6-6 6 6 6",next:"m9 6 6 6-6 6",
@@ -349,8 +356,8 @@ const shapes={
 const icon=k=>'<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="'+shapes[k]+'"/></svg>';
 document.querySelectorAll("[data-icon]").forEach(node=>node.innerHTML=icon(node.dataset.icon));
 const items=[
- ["restate","Restate","复述目标","Restate the goal","消息太长、背景太多？先看看 Codex 理解的目标和你想做的事是否一致。","Check how Codex understood your goal before it starts work on a long or messy brief."],
- ["interview","Interview","反向采访","Interview me","把零散的想法交给 Codex，让它一次问一个关键问题，帮你理清需求。","Share a rough idea. Let Codex draw out the details one question at a time."],
+ ["restate","Restate","复述目标","Restate the goal","聊了很多细节？让 AI 先复述目标，看看它有没有误解你的意思。","After a long conversation, check whether the AI understood what you want."],
+ ["interview","Interview","反向采访","Interview me","把零散的想法交给 AI，让它一次问一个关键问题，帮你理清需求。","Share a rough idea. Let the AI draw out the details one question at a time."],
  ["reframe","Reframe","补齐专业术语","Find the right terms","知道想要什么效果，却说不出专业名词？从现象出发，把需求说得更准确。","Describe the effect you want. Find the vocabulary to ask for it precisely."],
  ["sharpen","Sharpen","深化提示词","Sharpen a prompt","保留任务范围，补齐原始资料、专业方法和独立验收标准。","Keep the scope fixed and add primary sources, expert methods and an independent check."],
  ["stretch","100×","挑战性能目标","Set a stretch goal","先测现状，重新检查瓶颈，再用相同条件比较实际提升。","Measure the baseline, challenge the bottleneck and compare results under matching conditions."],
@@ -361,7 +368,7 @@ const items=[
  ["flow","Automate","改进日常流程","Improve a workflow","用日常案例和特殊情况走一遍，找出可以省掉的步骤和需要人判断的地方。","Try a routine case and an exception to see which steps you can skip and where to keep oversight."],
  ["research","Reframe + Sharpen","论文研究","Research","把研究设想变成可检验的问题，明确对照和可能的反例。","Turn a research idea into a testable question with controls and counterexamples."],
  ["debug","Diagnose + Prove","编程排障","Debugging","以串口丢包为例，分开报告主机测试、仿真和实际硬件的证据。","Investigate packet loss and keep host, simulation and hardware test results distinct."],
- ["study","Interview + Teach","学习新领域","Learning","从已有知识出发，用具体案例和一道练习检验理解。","Build on what you know and check your understanding with a practical exercise."]
+ ["study","Interview + Teach","学习新领域","Learning","用两盒酸奶学会比较单价，再算一算吃不完时哪盒更划算。","Learn how to compare prices by weight, then factor in the yogurt you won’t eat."]
 ];
 const drafts=[{},{}];
 let lang=navigator.language.toLowerCase().startsWith("zh")?0:1, current=0, visible=[], timer;
@@ -417,8 +424,8 @@ function render(){
  document.title=t("Poteto · 提示词库","Poteto · Prompt library");
  for(const [i,id] of ["zh","en"].entries())$(id).setAttribute("aria-pressed",String(lang===i));
  put("title","从想法到可验证的结果","From intent to evidence.");
- put("intro","选一个模板，换成你的任务，复制到 Codex。","Choose a prompt, make it yours and paste it into Codex.");
- put("installText","复制安装指令","Copy install prompt");put("guideText","使用指南","Read the guide");
+ put("intro","选一个模板，填入你的场景，粘贴到常用的 AI 对话框。","Pick a prompt, make it yours and paste it into your AI chat.");
+ put("exploreText","查找提示词","Find a prompt");put("installText","复制 Codex 安装指令","Copy Codex install prompt");put("guideText","使用指南","Read the guide");
  if(!lang)$("title").innerHTML='从想法到<span>可验证的结果</span>';
  $("guide").href="https://github.com/zihayi/poteto/blob/main/docs/guide."+key()+".md";
  $("search").placeholder=t("搜索提示词","Search prompts");$("search").setAttribute("aria-label",$("search").placeholder);
@@ -443,7 +450,7 @@ async function copy(text,done){
  }
  if(!ok){
   if(text===$("body").value){$("body").focus();$("body").select()}
-  else{$("manual").hidden=false;$("manualValue").value=text;$("manualValue").focus();$("manualValue").select()}
+  else{$("manual").hidden=false;$("manualValue").value=text;$("manual").scrollIntoView({block:"center"});$("manualValue").focus();$("manualValue").select()}
  }
  $("toast").textContent=ok?done:t("已选中，请手动复制","Text selected. Copy it manually.");
  $("toast").hidden=false;clearTimeout(timer);timer=setTimeout(()=>$("toast").hidden=true,2600);
@@ -452,7 +459,8 @@ $("search").oninput=filter;$("smallMenu").onchange=e=>select(+e.target.value);
 $("zh").onclick=()=>{lang=0;render()};$("en").onclick=()=>{lang=1;render()};
 $("body").oninput=e=>{drafts[lang][current]=e.target.value;$("copy").disabled=!e.target.value.trim();resize()};
 $("reset").onclick=()=>{delete drafts[lang][current];display()};
-$("copy").onclick=()=>copy($("body").value,t("已复制，粘贴到 Codex 即可","Copied. Paste into Codex."));
+$("copy").onclick=()=>copy($("body").value,t("已复制，可粘贴到 AI 对话框","Copied. Paste into your AI chat."));
+$("explore").onclick=()=>{$("library").scrollIntoView({block:"start"});$("search").focus({preventScroll:true});$("search").select()};
 $("install").onclick=()=>copy("$skill-installer "+t("请安装 ","Install ")+"https://github.com/zihayi/poteto/tree/main/skills/"+key()+"/poteto",t("已复制中文安装指令，粘贴到 Codex 即可","English install prompt copied. Paste into Codex."));
 const step=d=>select(visible[(visible.indexOf(current)+d+visible.length)%visible.length]);
 $("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);

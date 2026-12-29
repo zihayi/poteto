@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero.svg" width="100%" alt="Poteto · 让 Codex 从你的想法出发，用证据验证结果">
+  <img src="assets/hero.svg" width="100%" alt="Poteto · 中英双语 AI 提示词库">
 </p>
 
 <p align="center">
@@ -7,63 +7,61 @@
 </p>
 
 <p align="center">
-  <a href="#安装到-codex">安装技能</a> &nbsp; · &nbsp;
-  <a href="https://github.com/zihayi/poteto/raw/refs/heads/main/Poteto.html">下载离线提示词库</a> &nbsp; · &nbsp;
-  <a href="docs/guide.zh-CN.md">完整指南</a>
+  <a href="#先试这一句">先试一句</a> &nbsp; · &nbsp;
+  <a href="docs/guide.zh-CN.md">10 种方法与 3 组场景</a> &nbsp; · &nbsp;
+  <a href="https://github.com/zihayi/poteto/raw/refs/heads/main/Poteto.html">下载离线提示词库</a>
 </p>
 
-**Poteto 是一个帮你理清需求、验证结果的 Codex 技能。** 一段口述、一个现象或一份草稿就能开始。你可以让它每次只问一个关键问题，写出能直接发给同事的任务说明，或动手解决问题并给出复现步骤。
+**Poteto 是一套中英双语 AI 提示词和协作指南。** 想法还没成形时，让 AI 先采访你。拿到答案后，让它找出能推翻结论的证据。选一句复制到常用的 AI 对话框，就能开始，不用安装插件。
 
-## 安装到 Codex
-
-把这一行复制到 **Codex 对话框**，发送即可安装中文版。
+## 先试这一句
 
 ```text
-$skill-installer 请安装 https://github.com/zihayi/poteto/tree/main/skills/zh-CN/poteto
+我每周写周报要花两个小时，想缩短到一小时，同时保留同事做决定需要的信息。
+先别给我周报模板。请像采访一样，每次只问一个会改变方案的问题，等我回答。
+弄清哪些内容可以省、哪些必须由我确认后，用上周的一件事演示新流程。
 ```
 
-安装完成后，**新开一个 Codex 对话**，试试这句话。
+AI 可能会先问你「上周同事看完周报后，具体做了哪个决定？」从这件事往回找，就容易看出哪些细节值得保留。
 
-```text
-$poteto 我想把每周写周报的时间减半。先采访我，每次只问一个问题。
-弄清哪些内容必须由我确认后，给我一份精简流程。
-```
+## 什么时候用哪一句
 
-> [!TIP]
-> 中文版和[英文版](README.en.md#install-in-codex)都用 `$poteto` 调用，任选一个安装即可。两版默认都用你提问的语言回答。
+| 遇到的情况 | 可以直接接着说 |
+| --- | --- |
+| 对话太长，担心 AI 理解偏了 | 先用自己的话讲讲我想解决什么，把我说过的限制和你猜的前提分开。 |
+| 知道想要的效果，叫不出名字 | 给我几个可能的中英文术语，用一个例子说明怎么区分，再帮我改写需求。 |
+| 回答听上去很专业，却没法判断对错 | 哪条证据最可能推翻你的结论？能查证的请查证，缺什么材料请直接告诉我。 |
+| 两个方案各有优点，难做决定 | 用同一个真实案例比较两种方案。哪个条件一变，你会改选另一个？ |
 
-## 同一个问题，两种用法
-
-**交给同事排查** · 只要一条提示词
-
-```text
-$poteto 点「保存」没看到反馈，连点三次后页面出现了三张相同的订单。
-用 Reframe 和 Sharpen 把这个现象写成一条发给同事的排障提示词。
-写清怎么区分页面重复展示和实际重复下单，补上验收标准。限 180 字，先别改代码。
-```
-
-**在当前项目里修复** · 用测试验证结果
-
-```text
-$poteto 在测试环境复现连点三次「保存」后出现三张相同订单的问题。
-对照请求记录和订单 ID，查明原因后修复。加回归测试并给出修复前后的结果。
-同一次下单重复点击只生成一张订单，主动再下一单仍能成功。
-```
-
-更多组合见[使用指南](docs/guide.zh-CN.md)，包括把研究设想改成可检验的问题、排查串口丢包，以及从实际例子学懂互斥锁和信号量。
+[打开完整指南](docs/guide.zh-CN.md)，看看怎样把生活观察变成研究问题、排查串口丢包，或算清大包装到底省不省钱。
 
 ## 离线提示词库
 
 **[下载 Poteto.html](https://github.com/zihayi/poteto/raw/refs/heads/main/Poteto.html)** &nbsp; · &nbsp; [下载整个项目 ZIP](https://github.com/zihayi/poteto/archive/refs/heads/main.zip)
 
-保存 `Poteto.html` 后双击，用浏览器打开。如果下载的是 ZIP，先解压，再打开项目根目录里的同名文件。
+把 `Poteto.html` 保存到电脑，双击打开。可以切换中英文、搜索、编辑和复制全部 13 个模板。页面在本地运行，编辑内容只保留在当前窗口。准备好后，再把提示词粘贴到你选择的 AI 对话里。
 
-一个文件收录 **10 条提示词和 3 组场景组合**，支持中英文切换、搜索、编辑和一键复制。页面在本地运行，无需服务器，也不会发送你输入的内容。
+![Poteto 中文离线提示词库](assets/preview-zh.png)
 
-![Poteto 离线提示词库中文版，可搜索、编辑并复制提示词](assets/preview-zh.png)
+## 可选工具
+
+<details>
+<summary><strong>在 Codex 里用 <code>$poteto</code> 快速调用</strong></summary>
+
+把下面这行发给 Codex 安装中文版。
+
+```text
+$skill-installer 请安装 https://github.com/zihayi/poteto/tree/main/skills/zh-CN/poteto
+```
+
+安装后，在新对话里试试 `$poteto 先采访我，帮我把每周写周报的时间减半。`
+
+中文和[英文](README.en.md#optional-tools)版本共用一个名字，任选一版即可。它们默认沿用你提问的语言。
+
+</details>
 
 ## 方法出处
 
-本项目根据 Lauren Tan（@poteto）公开分享的协作方法独立改编，面向 Codex 编写。使用时无需安装 pstack。
+这些方法来自「土豆姐」Lauren Tan（[@poteto](https://x.com/poteto)）的公开分享。Poteto 独立整理并改写了中英文提示词和示例。
 
-[pstack 提示词指南](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/02-poteto-mode.md) · [验证与纠错示例](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/10-recipes-and-pitfalls.md) · [自动化文章](https://www.linkedin.com/pulse/automate-anything-grok-bot-lauren-tan-ypvrc) · [挑战目标帖](https://x.com/poteto/status/2126754224843473374)
+[自动化文章](https://www.linkedin.com/pulse/automate-anything-grok-bot-lauren-tan-ypvrc) · [pstack 提示词指南](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/02-poteto-mode.md) · [验证与纠错示例](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/10-recipes-and-pitfalls.md) · [挑战目标帖](https://x.com/poteto/status/2126754224843473374)
