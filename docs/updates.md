@@ -55,3 +55,41 @@ Separate constraints we can check automatically from choices that require human 
 ```
 
 **When to use it:** For a long-running source search tool, require original links and deduplication, then test against known good and bad sources before automating. Measure coverage, correctness and time savings instead of assuming the benefits. Keep existing workflows where they remain useful.
+
+## 2026-12-30 (UTC+8) · 把反复纠错变成可执行约束 / Turn repeated corrections into executable checks
+
+**补充来源 / Supporting sources:** Lauren Tan 的 2026 年 11 月演讲 [All Code Is Slop (Except Mine)](https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine)，约 2:07、9:28、10:36 和 15:31；她在 [12 月 27 日的 X 帖子](https://x.com/poteto/status/2137233394681676249)重新分享了演讲（X 无法直接读取，[公开镜像](https://www.teapawt.org/poteto/status/2137233394681676249)显示同一视频）。另见 [pstack 的评估流程](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/eval.md) 中的基线与负对照。本条是对 2026-12-29 提前检查方法的补充，而不是新发表的演讲或全新技能。 / This revisits Tan's November 2026 talk, reshared on December 27, and supplements the previous entry's early-check principle; it is not a newly released talk or a new skill. Direct X access was unavailable; the public mirror links the same video.
+
+### 中文
+
+Lauren 的工程实践将常见错误优先交给接口设计、自动检查和实际运行验证，文字规则保留给仍需判断的情况。她建议先建立可反馈、可验证的工作循环，再进一步自动化。团队效果为其自述，并不意味着所有项目都应删除注释或取消人工审查。
+
+**Poteto 独立改编：** 当 AI 重复犯相同错误时，先写出能稳定复现的失败案例。如果能通过结构设计消除错误，就优先修改结构；否则添加最小、可重复的检查。检查既要拦下坏输入，也要允许原有正常用法。
+
+```text
+这里有一个重复出现的问题：[真实失败案例]。
+先明确必须始终成立的条件，并在当前版本复现失败。
+比较从结构上消除错误和增加自动检查两种方式，推荐最小可行改动。
+用同一输入比较修改前后；正常案例必须通过，故意破坏条件的反例必须失败。
+如果是交互功能，实际运行并验证用户操作，而不只检查源代码。
+列出实测结果、验证范围以及仍需人工判断的例外；不要仅凭新增说明声称问题已解决。
+```
+
+**项目实例（独立分析）：** 在当前离线提示词库中，搜索和计数随模板总数变化，但导航分组的结束索引固定为 13。新增第 14 个场景可能造成它可被搜索却不出现在桌面或移动导航中。针对这种风险，先让分组与数据保持一致，再测试双语、搜索、导航与故意漏项的反例。当前已通过源代码检查定位这一扩展风险，尚未发布修复或完成真实浏览器验证。
+
+### English
+
+Tan favors preventing common errors through API design, automated checks and runtime evidence, reserving written guidance for decisions that still need judgment. She recommends improving the feedback and verification loop before automating it. Her team's reported experience does not mean every project should delete comments or remove human review.
+
+**Independent Poteto adaptation:** Start with a reproducible failure when an agent makes the same mistake repeatedly. If a structural change can prevent it, prefer that; otherwise add a small repeatable check. The check should reject the bad case without breaking legitimate use.
+
+```text
+This problem keeps recurring: [real failure case].
+Define the invariant and reproduce the failure on the current version first.
+Compare preventing the error by design with adding an automated check. Recommend the smallest viable change.
+Compare before and after on the same inputs: a valid case must pass and a deliberately broken case must fail.
+For interactive features, run the application and verify the user action, not just the source code.
+Report measured results, the scope of verification, and exceptions that still need human judgment. Don't claim success from a new instruction alone.
+```
+
+**Project example (independent analysis):** In the current offline library, search and the counter follow the number of items, but the navigation grouping ends at a fixed index of 13. A fourteenth combination could be searchable but absent from desktop and mobile navigation. Make grouping consistent with the data, then check both languages, search, navigation and a deliberately omitted item. Source inspection establishes the expansion risk; no fix has been published and real-browser verification remains outstanding.
