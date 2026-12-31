@@ -93,3 +93,42 @@ Report measured results, the scope of verification, and exceptions that still ne
 ```
 
 **Project example (independent analysis):** In the current offline library, search and the counter follow the number of items, but the navigation grouping ends at a fixed index of 13. A fourteenth combination could be searchable but absent from desktop and mobile navigation. Make grouping consistent with the data, then check both languages, search, navigation and a deliberately omitted item. Source inspection establishes the expansion risk; no fix has been published and real-browser verification remains outstanding.
+
+## 2026-12-31 (UTC+8) · 用不变量检验大量操作组合 / Verify many action sequences with invariants
+
+**补充来源 / Supporting sources:** Lauren Tan 与 Matt Palmer 的 2026 年 12 月 10 日[公开对谈](https://www.youtube.com/watch?v=7_kbBlaCQ9k&t=2177s)，约 36:17–37:54 的属性测试讨论。原视频页面无法直接读取完整内容，通过[带时间戳的公开转录](https://youtube2text.diguardia.org/v/software-factories-the-future-of-engineering-and-mindset-with-lauren-tan-7_kbBlaCQ9k)和[另一份公开转录](https://prepublish.ai/youtube-transcript/7_kbBlaCQ9k)核对语义；她提到的 [Bombadil 项目](https://github.com/antithesishq/bombadil)也明确支持界面属性测试。此处补录此前的对谈，不是今天的新演讲。 / This revisits the December 10 conversation, not a new talk today. The full original video was unavailable through direct access; two public transcripts corroborate the discussion, and the Bombadil repository confirms the tool's purpose.
+
+### 中文
+
+Lauren 在对谈中提出：除了让 AI 像用户一样手动走一遍界面，还可以定义必须恒成立的性质，使用自动化测试程序尝试大量不同输入与操作顺序。随机探索可能发现固定场景未覆盖的状态，但不能保证穷尽所有情况。
+
+**Poteto 独立改编：** 先确定可判断对错的业务不变量，保留关键路径的固定测试，再让测试程序探索不同操作组合。记录随机种子、操作轨迹和失败状态，尽量缩减成能重复执行的反例；下一次修改前先重放。仅检查没有崩溃，不等于业务行为正确。
+
+```text
+请为[交互功能或程序]设计属性测试。
+先用可观察的结果定义 3–5 条必须恒成立的业务性质，并列出不能被随机探索替代的关键场景。
+在可控测试环境中生成有边界的输入和操作序列，包含空值、重复操作、切换和恢复等情况。
+记录种子、操作轨迹、预期与实际结果；发现失败后尽量缩减并重放。
+用故意破坏一条业务性质的版本验证测试确实能发现错误。
+明确实际运行的范围与尚未覆盖的行为，不把无报错当成全部正确。
+```
+
+**项目实例（独立设计，尚未运行）：** 对离线提示词库，除了检查菜单没有漏项，还可以生成“搜索—切换语言—选择模板—编辑—切换回来—重置”等操作序列。验收性质包括：有匹配项时桌面与移动菜单的模板 ID 集合相同；编辑只影响当前语言和模板；重置恢复该模板原文而不破坏其他草稿。固定测试应包含第 14 个模板的扩展场景。明确记录实际覆盖的操作，不把模拟 DOM 或源代码检查视为真实浏览器测试。无需为了采用方法而安装某个指定工具。
+
+### English
+
+In the conversation, Tan discusses using automated property tests alongside human-like interaction with a product. Define conditions that should hold, then exercise many inputs and action sequences to explore states that fixed examples may miss. Random exploration is not a guarantee of exhaustive coverage.
+
+**Independent Poteto adaptation:** Define observable business invariants, retain deterministic tests for critical journeys, and let a test runner explore varied action sequences. Record seeds, action traces and failing states; reduce failures to replayable counterexamples and replay them before subsequent changes. An absence of crashes is not proof of correct business behavior.
+
+```text
+Design property tests for [interactive feature or program].
+Define 3–5 observable business invariants and list critical journeys that randomized exploration cannot replace.
+In a controlled test environment, generate bounded inputs and action sequences, including empty values, repeated actions, switching and recovery.
+Record seeds, action traces, expected and actual outcomes; minimize and replay failures where possible.
+Deliberately break one invariant in a test variant to verify that the test detects the error.
+Report what actually ran and which behaviors remain untested. Do not equate an error-free run with complete correctness.
+```
+
+**Project example (independent design, not yet executed):** For the offline prompt library, explore sequences such as search, switch language, select, edit, switch back and reset. Check that both menus contain the same item IDs when there are matches; editing affects only the current language and template; resetting restores that prompt without changing other drafts. Retain the fixed fourteenth-template expansion test. Record exercised actions, and distinguish a real-browser test from a simulated DOM or source inspection. The method does not require installing a particular tool.
+
