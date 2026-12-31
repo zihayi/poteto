@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="#try-this-first">Try a prompt</a> &nbsp; · &nbsp;
-  <a href="docs/guide.en.md">10 methods &amp; 3 examples</a> &nbsp; · &nbsp;
+  <a href="docs/guide.en.md">10 methods &amp; 6 examples</a> &nbsp; · &nbsp;
   <a href="https://github.com/zihayi/poteto/raw/refs/heads/main/Poteto.html">Download the offline library</a>
 </p>
 
@@ -42,7 +42,7 @@ A useful first question might be “What decision did someone make after reading
 
 **[Download Poteto.html](https://github.com/zihayi/poteto/raw/refs/heads/main/Poteto.html)** &nbsp; · &nbsp; [Download the entire project as a ZIP](https://github.com/zihayi/poteto/archive/refs/heads/main.zip)
 
-Save `Poteto.html` and double-click it to open it in your browser. Switch languages, search, edit, and copy all 13 templates. The page runs locally. Edits stay in the current tab until you close or reload it. When you're ready, paste the prompt into the AI chat of your choice.
+Save `Poteto.html` and double-click it to open it in your browser. Switch languages, search, edit, and copy all 16 templates. The page runs locally. Edits stay in the current tab until you close or reload it. When you're ready, paste the prompt into the AI chat of your choice.
 
 ![The Poteto offline prompt library in English](assets/preview-en.png)
 

@@ -287,7 +287,7 @@ footer a{font-weight:650}footer a:hover{text-decoration:underline}
    </div>
    <nav id="menu"></nav><p id="nothing" hidden></p>
   </aside>
-  <article class="panel workspace">
+  <article class="panel workspace" id="workspace">
    <div class="row split">
     <div class="row" id="detail"><span id="symbol"></span><div><div id="sub"></div><h2 id="name"></h2></div></div>
     <div class="row step"><div class="number" id="counter"></div><button class="control" id="prev" data-icon="prev"></button><button class="control" id="next" data-icon="next"></button></div>
@@ -321,7 +321,10 @@ const prompts=[
     "我想简化这件事。[写下目标和现在的步骤]\n请找出能省掉、合并、同时做或自动完成的部分。\n说明信息冲突时以什么为准，出了错怎么恢复，什么时候需要我介入。\n用一个常见情况和一个例外分别演示新流程。自拟的例子请标明。\n先给方案，不连接外部系统，也不替我执行。",
     "我想研究我们班的同学晚自习时关掉手机通知，会不会更专注。\n请先把“更专注”改写成能实际观察和记录的指标，再写出一个可检验的研究问题。\n把研究对象限定在本班，设计对照实验，列出需要控制的因素、要采集的原始数据和可能推翻猜想的结果。\n如果缺少关键信息，请标出待确认项。只写研究方案，不编造数据或结论。",
     "我的设备在高负载下通过串口（UART）传输时会丢包。请帮我排查并修复，保持协议和波特率不变。\n如果还没拿到代码或日志，先告诉我最需要哪段代码、哪些记录。\n有了材料后，先找出复现条件，再给出修复方案，能运行时做修复前后的回归测试。\n分别报告主机测试、仿真和实际板卡测试的结果。没做的标为未验证，并给我最短的验证步骤。",
-    "我想学会判断买大包装到底省不省钱。先问我一个问题，了解我会不会算单价，等我回答再继续。\n用两盒酸奶举例。小盒 400 克卖 8 元，大盒 1 千克卖 16 元。\n先教我比较每 100 克的价格。假如小盒能吃完，大盒只能吃掉 600 克，剩下的都要扔掉，按实际吃到的量算哪盒更划算？\n最后换一种商品出一道判断题，等我回答再解释。"
+    "我想学会判断买大包装到底省不省钱。先问我一个问题，了解我会不会算单价，等我回答再继续。\n用两盒酸奶举例。小盒 400 克卖 8 元，大盒 1 千克卖 16 元。\n先教我比较每 100 克的价格。假如小盒能吃完，大盒只能吃掉 600 克，剩下的都要扔掉，按实际吃到的量算哪盒更划算？\n最后换一种商品出一道判断题，等我回答再解释。",
+    "我正在做[项目]。先帮我拟定三份简短的项目说明：\n设计原则：哪些约束必须保留？冲突时怎么取舍？哪些例外由我决定？\n项目目标：项目及关键子系统如何算成功？分别记录基线、目标、验收方式与实测结果。\n实证研究：新方案怎样接受原则、目标和原始证据的检验？找反例或设计最小实验。\n先问一个会影响决策的问题。信息够了只交付草案，不擅自执行。\n区分可自动检查的约束、必须人工判断的取舍；各给一个正常案例和反例。",
+    "这个错误反复发生：[真实失败案例]。\n明确必须始终成立的条件，并在当前版本复现失败。\n比较结构性预防和自动检查，选择最小可行改动。\n同一输入下，验证正常案例通过，旧失败和故意破坏条件的反例被检查发现。\n如果是交互功能，实际运行并检查用户操作。区分已运行、未运行及仍需人工判断的部分。",
+    "为[程序或交互功能]设计属性测试。\n定义 3–5 条可观察的业务不变量，保留关键路径的固定测试。\n在隔离测试环境中生成有边界的输入和操作序列，包含空值、重复、切换与恢复。\n记录种子、操作、预期和实际；缩减并重放失败案例，故意破坏一个不变量验证测试确实有效。\n明确实测范围和未覆盖项。未获执行授权时只给测试方案，不编造结果。"
   ],
   [
     "Restate this request in your own words. Hold off on suggesting solutions.\n[Paste your request or a conversation here.]\nWhat problem am I trying to solve, and what outcome do I want?\nList the constraints I stated separately from your assumptions. Wait for me to confirm.",
@@ -336,7 +339,10 @@ const prompts=[
     "Help me simplify this routine. [Describe the goal and your current steps.]\nFind steps we could remove, combine, do in parallel, or automate.\nExplain which source to trust when information conflicts, how to recover from mistakes, and when to involve me.\nWalk through one typical case and one exception. Label any examples you make up.\nGive me a plan only. Don't connect to external systems or carry out the plan.",
     "I want to study whether students in my class focus better when they turn off phone notifications during evening study sessions.\nDefine “focus better” in terms of something I can observe and record. Then write a testable research question.\nLimit the study to my class. Design a controlled experiment and list the factors to control, the raw data to collect, and results that could disprove the idea.\nFlag any missing details. Give me a study plan only. Don't invent data or conclusions.",
     "My device drops packets over its serial port (UART) under heavy load. Help me diagnose and fix it without changing the protocol or baud rate.\nIf you don't have the code or logs yet, tell me which snippets and records you need most.\nOnce you have them, find the conditions that reproduce the problem, propose a fix, and run regression tests before and after if possible.\nReport host tests, simulations, and tests on the actual board separately. Mark anything you couldn't test as unverified and give me the shortest steps to check it.",
-    "I want to learn how to tell whether buying a larger pack saves money. Ask me one question to check whether I know how to calculate a unit price. Wait for my answer.\nUse two tubs of yogurt as an example. The small tub costs 8 yuan for 400 grams. The large one costs 16 yuan for 1 kilogram.\nShow me how to compare prices per 100 grams. Suppose I finish the small tub but only eat 600 grams of the large one and throw the rest away. Which costs less per 100 grams I actually eat?\nEnd with one true-or-false question about a different product. Wait for my answer before explaining."
+    "I want to learn how to tell whether buying a larger pack saves money. Ask me one question to check whether I know how to calculate a unit price. Wait for my answer.\nUse two tubs of yogurt as an example. The small tub costs 8 yuan for 400 grams. The large one costs 16 yuan for 1 kilogram.\nShow me how to compare prices per 100 grams. Suppose I finish the small tub but only eat 600 grams of the large one and throw the rest away. Which costs less per 100 grams I actually eat?\nEnd with one true-or-false question about a different product. Wait for my answer before explaining.",
+    "I'm working on [project]. Help me draft three short project documents:\nDesign principles: What must remain true? How should conflicts be resolved? Which exceptions need my judgment?\nProject goals: What counts as success for the project and key subsystems? Record baselines, targets, acceptance checks, and measured results separately.\nEmpirical research: How will new proposals be checked against principles, goals and original evidence? Find a counterexample or design a minimal experiment.\nAsk one question that would change a decision. When you have enough information, deliver drafts only; don't execute the project.\nSeparate automatically checkable constraints from human trade-offs. Give a normal case and a counterexample.",
+    "This failure keeps recurring: [real failure case].\nDefine the invariant and reproduce the failure in the current version.\nCompare prevention by design with an automated check; choose the smallest viable change.\nUsing the same input, verify that valid behavior passes and that the historical failure and a deliberately broken variant are detected.\nFor an interactive feature, run it and check user actions. Separate completed tests, untested behavior, and remaining human judgment.",
+    "Design property tests for [program or interactive feature].\nDefine 3–5 observable business invariants and retain fixed tests for critical journeys.\nIn an isolated test environment, generate bounded inputs and action sequences, including empty values, repetition, switching and recovery.\nRecord seeds, actions, expected and actual outcomes; minimize and replay failures, and deliberately violate one invariant to check that the test catches it.\nReport the scope actually tested and untested behavior. If execution is not authorized, return the plan only; do not invent results."
   ]
 ];
 const $=id=>document.getElementById(id);
@@ -356,20 +362,136 @@ const shapes={
 const icon=k=>'<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="'+shapes[k]+'"/></svg>';
 document.querySelectorAll("[data-icon]").forEach(node=>node.innerHTML=icon(node.dataset.icon));
 const items=[
- ["restate","Restate","复述目标","Restate the goal","聊了很多细节？让 AI 先复述目标，看看它有没有误解你的意思。","After a long conversation, check whether the AI understood what you want."],
- ["interview","Interview","反向采访","Interview me","把零散的想法交给 AI，让它一次问一个关键问题，帮你理清需求。","Share a rough idea. Let the AI draw out the details one question at a time."],
- ["reframe","Reframe","补齐专业术语","Find the right terms","知道想要什么效果，却说不出专业名词？从现象出发，把需求说得更准确。","Describe the effect you want. Find the vocabulary to ask for it precisely."],
- ["sharpen","Sharpen","深化提示词","Sharpen a prompt","保留任务范围，补齐原始资料、专业方法和独立验收标准。","Keep the scope fixed and add primary sources, expert methods and an independent check."],
- ["stretch","100×","挑战性能目标","Set a stretch goal","先测现状，重新检查瓶颈，再用相同条件比较实际提升。","Measure the baseline, challenge the bottleneck and compare results under matching conditions."],
- ["verify","Prove","用证据验收","Verify a claim","检验结论最怕哪一个反例，区分实测结果、推断和未经验证的假设。","Try to disprove a claim and separate what you measured from what you inferred."],
- ["teach","Teach","讲透一个概念","Learn a concept","从你熟悉的例子开始，弄清它如何运行、为何这样设计，以及何时会失效。","Start with a familiar example, see how it works and test where the idea stops applying."],
- ["compare","Arena","比较不同方案","Compare options","用同一组标准比较候选方案，让原型或实验帮你做取舍。","Compare alternatives against the same criteria. Use a prototype to settle a close call."],
- ["correct","Correct","防止错误复发","Prevent a repeat","从真实错误中找共同原因，检查新的约束能否拦住旧问题。","Find the shared cause of past mistakes and see if a new check catches them."],
- ["flow","Automate","改进日常流程","Improve a workflow","用日常案例和特殊情况走一遍，找出可以省掉的步骤和需要人判断的地方。","Try a routine case and an exception to see which steps you can skip and where to keep oversight."],
- ["research","Reframe + Sharpen","论文研究","Research","把研究设想变成可检验的问题，明确对照和可能的反例。","Turn a research idea into a testable question with controls and counterexamples."],
- ["debug","Diagnose + Prove","编程排障","Debugging","以串口丢包为例，分开报告主机测试、仿真和实际硬件的证据。","Investigate packet loss and keep host, simulation and hardware test results distinct."],
- ["study","Interview + Teach","学习新领域","Learning","用两盒酸奶学会比较单价，再算一算吃不完时哪盒更划算。","Learn how to compare prices by weight, then factor in the yogurt you won’t eat."]
+  [
+    "restate",
+    "Restate",
+    "复述目标",
+    "Restate the goal",
+    "聊了很多细节？让 AI 先复述目标，看看它有没有误解你的意思。",
+    "After a long conversation, check whether the AI understood what you want."
+  ],
+  [
+    "interview",
+    "Interview",
+    "反向采访",
+    "Interview me",
+    "把零散的想法交给 AI，让它一次问一个关键问题，帮你理清需求。",
+    "Share a rough idea. Let the AI draw out the details one question at a time."
+  ],
+  [
+    "reframe",
+    "Reframe",
+    "补齐专业术语",
+    "Find the right terms",
+    "知道想要什么效果，却说不出专业名词？从现象出发，把需求说得更准确。",
+    "Describe the effect you want. Find the vocabulary to ask for it precisely."
+  ],
+  [
+    "sharpen",
+    "Sharpen",
+    "深化提示词",
+    "Sharpen a prompt",
+    "保留任务范围，补齐原始资料、专业方法和独立验收标准。",
+    "Keep the scope fixed and add primary sources, expert methods and an independent check."
+  ],
+  [
+    "stretch",
+    "100×",
+    "挑战性能目标",
+    "Set a stretch goal",
+    "先测现状，重新检查瓶颈，再用相同条件比较实际提升。",
+    "Measure the baseline, challenge the bottleneck and compare results under matching conditions."
+  ],
+  [
+    "verify",
+    "Prove",
+    "用证据验收",
+    "Verify a claim",
+    "检验结论最怕哪一个反例，区分实测结果、推断和未经验证的假设。",
+    "Try to disprove a claim and separate what you measured from what you inferred."
+  ],
+  [
+    "teach",
+    "Teach",
+    "讲透一个概念",
+    "Learn a concept",
+    "从你熟悉的例子开始，弄清它如何运行、为何这样设计，以及何时会失效。",
+    "Start with a familiar example, see how it works and test where the idea stops applying."
+  ],
+  [
+    "compare",
+    "Arena",
+    "比较不同方案",
+    "Compare options",
+    "用同一组标准比较候选方案，让原型或实验帮你做取舍。",
+    "Compare alternatives against the same criteria. Use a prototype to settle a close call."
+  ],
+  [
+    "correct",
+    "Correct",
+    "防止错误复发",
+    "Prevent a repeat",
+    "从真实错误中找共同原因，检查新的约束能否拦住旧问题。",
+    "Find the shared cause of past mistakes and see if a new check catches them."
+  ],
+  [
+    "flow",
+    "Automate",
+    "改进日常流程",
+    "Improve a workflow",
+    "用日常案例和特殊情况走一遍，找出可以省掉的步骤和需要人判断的地方。",
+    "Try a routine case and an exception to see which steps you can skip and where to keep oversight."
+  ],
+  [
+    "research",
+    "Reframe + Sharpen",
+    "论文研究",
+    "Research",
+    "把研究设想变成可检验的问题，明确对照和可能的反例。",
+    "Turn a research idea into a testable question with controls and counterexamples."
+  ],
+  [
+    "debug",
+    "Diagnose + Prove",
+    "编程排障",
+    "Debugging",
+    "以串口丢包为例，分开报告主机测试、仿真和实际硬件的证据。",
+    "Investigate packet loss and keep host, simulation and hardware test results distinct."
+  ],
+  [
+    "study",
+    "Interview + Teach",
+    "学习新领域",
+    "Learning",
+    "用两盒酸奶学会比较单价，再算一算吃不完时哪盒更划算。",
+    "Learn how to compare prices by weight, then factor in the yogurt you won’t eat."
+  ],
+  [
+    "interview",
+    "Interview + Sharpen",
+    "长期项目三份说明",
+    "Three durable project documents",
+    "明确长期原则、可观察目标和证据检验方式。",
+    "Define durable principles, observable goals and evidence checks."
+  ],
+  [
+    "correct",
+    "Correct",
+    "把重复纠错变成可执行检查",
+    "Turn corrections into executable checks",
+    "复现旧错误，设计最小的约束并用正反例验证。",
+    "Reproduce the failure and validate a minimal safeguard with positive and negative cases."
+  ],
+  [
+    "verify",
+    "Prove + Correct",
+    "属性测试与不变量",
+    "Property tests and invariants",
+    "记录操作序列、种子和最小反例，检查业务性质。",
+    "Exercise action sequences, record seeds and replay counterexamples."
+  ]
 ];
+const groups=[{ids:items.slice(0,10).map((_,i)=>i),zh:"基础方法",en:"METHODS"},{ids:items.slice(10).map((_,i)=>i+10),zh:"场景组合",en:"COMBINATIONS"}];
 const drafts=[{},{}];
 let lang=navigator.language.toLowerCase().startsWith("zh")?0:1, current=0, visible=[], timer;
 const t=(zh,en)=>lang?en:zh;
@@ -402,8 +524,8 @@ function filter(){
  visible=items.map((_,i)=>i).filter(i=>[...items[i],prompts[0][i],prompts[1][i]].join(" ").toLowerCase().includes(q));
  const menu=$("menu"), small=$("smallMenu");
  menu.replaceChildren();small.replaceChildren();
- for(const [start,end,group] of [[0,10,t("基础方法","METHODS")],[10,13,t("场景组合","COMBINATIONS")]]){
-  const list=visible.filter(i=>i>=start&&i<end);
+ for(const {ids,zh,en} of groups){
+  const group=t(zh,en), list=visible.filter(i=>ids.includes(i));
   if(!list.length)continue;
   const header=document.createElement("h3");
   header.className="group row split";header.innerHTML="<span>"+group+"</span><span>"+list.length+"</span>";menu.append(header);
@@ -416,7 +538,9 @@ function filter(){
  }
  $("nothing").hidden=!!visible.length;small.disabled=!visible.length;
  for(const id of ["prev","next"])$(id).disabled=visible.length<2;
- if(visible.length&&!visible.includes(current))current=visible[0];
+ $("workspace").hidden=!visible.length;
+ if(!visible.length){$("copy").disabled=true;$("manual").hidden=true; return;}
+ if(!visible.includes(current))current=visible[0];
  display();
 }
 function render(){
@@ -434,7 +558,7 @@ function render(){
  put("nothing","没有找到匹配项，试试其他关键词。","No matches. Try another search.");
  put("label","编辑提示词","Edit prompt");put("resetText","恢复原文","Reset");put("copyText","复制提示词","Copy prompt");
  put("note","修改仅保留在当前窗口","Edits stay in this tab");
- put("footer","10 种方法 · 3 组场景","10 methods · 3 combinations");
+ put("footer",`${groups[0].ids.length} 种方法 · ${groups[1].ids.length} 组场景`,`${groups[0].ids.length} methods · ${groups[1].ids.length} combinations`);
  put("manualText","请手动复制以下内容","Copy this text manually");
  $("toast").hidden=true;filter();
 }

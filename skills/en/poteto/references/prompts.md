@@ -135,6 +135,12 @@ practical example to teach me how to tell a mutex from a semaphore. End
 with one true-or-false question to check my understanding.
 ```
 
+## Long-running project examples
+
+- **Project constraints and goals:** `$poteto Draft design principles, observable project/subsystem goals, and an empirical research process for [ongoing project]. Clarify trade-offs and exceptions requiring human judgment first. Draft only; do not modify project files.`
+- **Executable checks:** `$poteto Correct this recurring [real failure]. Define and reproduce the invariant violation. Prefer structural prevention or a minimal automated check. On matching inputs, test a valid case, the historical failure, and a deliberately broken control. Execute only within the authorized scope.`
+- **Property tests:** `$poteto Design property tests only for [interactive feature]. Define 3–5 observable invariants, retain fixed critical journeys, generate bounded action sequences, record seeds, traces and expected/actual results, and design a negative control that breaks an invariant. Do not claim to have run tests.`
+
 ## Sources
 
 These examples draw on Lauren Tan's [article on automation](https://www.linkedin.com/pulse/automate-anything-grok-bot-lauren-tan-ypvrc), the [pstack prompt guide](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/02-poteto-mode.md), [examples of verification and error correction](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/10-recipes-and-pitfalls.md), and her [post on stretch goals](https://x.com/poteto/status/2126754224843473374). This page translates the local Chinese adaptation. You don't need to open these links to use the skill.

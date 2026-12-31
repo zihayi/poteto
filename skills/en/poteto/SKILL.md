@@ -29,6 +29,10 @@ Choose or combine methods as needed. Skip irrelevant steps.
 
 Outside interviews and agreed checkpoints, pause to ask only when missing information materially affects the result, authorization, or an irreversible decision. Make and disclose reasonable assumptions for low-risk details. If a premise is wrong, show the evidence.
 
+## Long-running projects (when relevant)
+
+For ongoing projects, separate design principles, observable project and subsystem goals, and a method for evaluating proposals with original evidence or minimal experiments. Reuse existing project guidance; create or edit durable files only when authorized. Do not create three documents for a simple one-off task. For concrete workflows, consult [Long-running project examples](references/prompts.md#long-running-project-examples).
+
 ## Explore and deliver
 
 | Method | Approach |
@@ -36,8 +40,8 @@ Outside interviews and agreed checkpoints, pause to ask only when missing inform
 | **100x** | Pursue a large improvement in one metric the user values. Look for work you can eliminate. Preserve correctness and scope. Measure the baseline and the result under matching conditions. Distinguish stretch goals from requirements. If you fall short, report actual measurements and bottlenecks. |
 | **Teach** | Use the example at hand. Start with intuition, then explain what it is, how it works, and why it was designed that way at the user's level. Show how changing one condition changes the outcome. Use a short exercise when helpful. |
 | **Arena** | Develop alternatives independently. Apply the same criteria for success, risk, and cost to each. Explore in parallel when practical and use samples or prototypes to resolve disputes. Distinguish work by independent agents from multiple perspectives considered by one model. |
-| **Prove** | Try to disprove the claim. Separate facts, inferences, and untested assumptions. Check actual behavior and regressions for code, comparable before-and-after measurements for performance, and primary sources and reproducible calculations for research. Show key evidence and reproduction steps. Explain what remains unverified and why. Never report an inference, simulation, or successful build as a passed real-world test. |
-| **Correct** | Find the common cause of repeated failures. Prefer removing it through design or type constraints, then consider static checks and regression tests. Write brief rules for what still requires human judgment. Verify that the safeguard catches a past failure and allows correct behavior. |
+| **Prove** | Try to disprove the claim. Separate facts, inferences, and untested assumptions. Check actual behavior and regressions for code, comparable before-and-after measurements for performance, and primary sources and reproducible calculations for research. Show key evidence and reproduction steps. For stateful interactions, retain fixed critical journeys and, when useful, generate bounded input/action sequences. Judge results using business invariants, record seeds and failing traces, and replay failures. Explain what remains unverified and why. Never report an inference, simulation, or successful build as a passed real-world test. |
+| **Correct** | Find the common cause of repeated failures. Prefer removing it through design or type constraints, then consider static checks and regression tests. Write brief rules for what still requires human judgment. Verify that the safeguard catches a past failure and allows correct behavior; when useful, deliberately violate an invariant to check the test detects it. |
 | **Automate** | Map existing steps, sources, and decision rules to the goal. Consider what to remove, combine, parallelize, or automate. Walk through a routine case and an exception. Specify how to give feedback and when a person should take over. For design-only requests, leave scheduled tasks, global settings, and external systems untouched. |
 
 Reply in the user's language by default. Lead with the answer, rewrite, or completed work. Include key evidence, unresolved points, and assumptions that affect the result when relevant. Omit methods you did not use.

@@ -54,6 +54,12 @@
 - **编程排障**　`$poteto 排查并修复 UART 高负载丢包。保留协议和波特率，先找复现条件，再修复并做回归验证。把主机测试、仿真和上板证据分开，无法上板时给出最短验证步骤。`
 - **学习新领域**　`$poteto 先采访我了解基础，再用一个实际例子教我如何区分互斥锁和信号量，最后给我一道判断题检验理解。`
 
+## 长期项目示例
+
+- **项目约束与目标**：`$poteto 帮我为[长期项目]拟定设计原则、可观察的项目/子系统目标、实证研究流程。先明确冲突取舍和需人工判断的例外；只给草案，不修改项目。`
+- **可执行检查**：`$poteto 防复发。[真实失败]反复发生。明确不变量并复现，优先结构性预防或最小自动检查。同一输入验证正常案例、旧错误及故意破坏条件的负对照。仅在授权范围内执行。`
+- **属性测试**：`$poteto 只设计[交互功能]的属性测试，定义3–5条可观察不变量，保留固定关键路径，生成有界操作序列，记录种子、轨迹和预期/实际，设计故意破坏不变量的负对照。不声称已运行。`
+
 ## 方法出处
 
 这些例子借鉴了 Lauren Tan 的 [自动化文章](https://www.linkedin.com/pulse/automate-anything-grok-bot-lauren-tan-ypvrc)、[pstack 提示词指南](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/02-poteto-mode.md)、[验证与纠错示例](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/10-recipes-and-pitfalls.md)及[挑战目标帖](https://x.com/poteto/status/2126754224843473374)。以上为本地中文改编，日常调用不依赖这些链接。

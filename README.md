@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="#先试这一句">先试一句</a> &nbsp; · &nbsp;
-  <a href="docs/guide.zh-CN.md">10 种方法与 3 组场景</a> &nbsp; · &nbsp;
+  <a href="docs/guide.zh-CN.md">10 种方法与 6 组场景</a> &nbsp; · &nbsp;
   <a href="https://github.com/zihayi/poteto/raw/refs/heads/main/Poteto.html">下载离线提示词库</a>
 </p>
 
@@ -39,7 +39,7 @@ AI 可能会先问你「上周同事看完周报后，具体做了哪个决定�
 
 **[下载 Poteto.html](https://github.com/zihayi/poteto/raw/refs/heads/main/Poteto.html)** &nbsp; · &nbsp; [下载整个项目 ZIP](https://github.com/zihayi/poteto/archive/refs/heads/main.zip)
 
-把 `Poteto.html` 保存到电脑，双击打开。可以切换中英文、搜索、编辑和复制全部 13 个模板。页面在本地运行，编辑内容只保留在当前窗口。准备好后，再把提示词粘贴到你选择的 AI 对话里。
+把 `Poteto.html` 保存到电脑，双击打开。可以切换中英文、搜索、编辑和复制全部 16 个模板。页面在本地运行，编辑内容只保留在当前窗口。准备好后，再把提示词粘贴到你选择的 AI 对话里。
 
 ![Poteto 中文离线提示词库](assets/preview-zh.png)
 
