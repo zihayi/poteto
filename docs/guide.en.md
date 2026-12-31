@@ -157,6 +157,49 @@ Show me how to compare prices per 100 grams. Suppose I finish the small tub but 
 End with one true-or-false question about a different product. Wait for my answer before explaining.
 ```
 
+## Long-running projects: from prompts to verifiable work
+
+These practices supplement the ten methods above. They are not steps to apply to every conversation. Identify the deliverable first; when the user asks only for a plan, do not execute it or alter the project.
+
+### Three durable project documents (Interview + Sharpen)
+
+For an ongoing project rather than a one-off question, separate design principles, project goals, and empirical research: principles govern trade-offs, goals define observable success, and empirical research tests the next decision against evidence. Do not assume permission to make exceptions or expand scope.
+
+```text
+I'm working on [project]. Help me draft three short project documents:
+Design principles: What must remain true? How should conflicts be resolved? Which exceptions need my judgment?
+Project goals: What counts as success for the project and key subsystems? Record baselines, targets, acceptance checks, and measured results separately.
+Empirical research: How will new proposals be checked against principles, goals and original evidence? Find a counterexample or design a minimal experiment.
+Ask one question that would change a decision. When you have enough information, deliver drafts only; don't execute the project.
+Separate automatically checkable constraints from human trade-offs. Give a normal case and a counterexample.
+```
+
+### Turn repeated corrections into executable checks (Correct)
+
+Turn a real past failure into a regression example. Prefer eliminating errors through design; otherwise add a small automatic check. New rules alone do not prove a problem is fixed, and safeguards do not authorize broader work.
+
+```text
+This failure keeps recurring: [real failure case].
+Define the invariant and reproduce the failure in the current version.
+Compare prevention by design with an automated check; choose the smallest viable change.
+Using the same input, verify that valid behavior passes and that the historical failure and a deliberately broken variant are detected.
+For an interactive feature, run it and check user actions. Separate completed tests, untested behavior, and remaining human judgment.
+```
+
+### Verify action sequences with invariants (Prove + Correct)
+
+Random exploration supplements, rather than replaces, fixed regressions. In the offline prompt library, bilingual search and both menus should show the same template IDs; editing or resetting one draft must not change another. Check observable state, not just the absence of crashes.
+
+```text
+Design property tests for [program or interactive feature].
+Define 3–5 observable business invariants and retain fixed tests for critical journeys.
+In an isolated test environment, generate bounded inputs and action sequences, including empty values, repetition, switching and recovery.
+Record seeds, actions, expected and actual outcomes; minimize and replay failures, and deliberately violate one invariant to check that the test catches it.
+Report the scope actually tested and untested behavior. If execution is not authorized, return the plan only; do not invent results.
+```
+
+**Sources:** [December 29–31 method updates](updates.md) contain original links and access limitations. These are independent Poteto adaptations; their benefits depend on the project and measured evidence.
+
 ## Sources
 
 This guide independently adapts Lauren Tan's [article on automation](https://www.linkedin.com/pulse/automate-anything-grok-bot-lauren-tan-ypvrc), the [pstack prompt guide](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/02-poteto-mode.md), [examples of verification and error correction](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/10-recipes-and-pitfalls.md), and her [post on stretch goals](https://x.com/poteto/status/2126754224843473374).

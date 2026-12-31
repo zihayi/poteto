@@ -36,7 +36,7 @@ A useful first question might be “What decision did someone make after reading
 | An answer sounds convincing but is hard to check | What evidence would most likely disprove your conclusion? Check what you can and tell me what's missing. |
 | Two options look equally good | Compare both options on the same real case. What change would make you switch your recommendation? |
 
-[Read the full guide](docs/guide.en.md) to turn an observation into a research question, investigate dropped UART packets, or decide whether buying in bulk saves money.
+[Read the full guide](docs/guide.en.md) to turn an observation into a research question, investigate dropped UART packets, or decide whether buying in bulk saves money. The guide also covers durable project principles, executable checks, and property testing.
 
 ## Offline prompt library
 
