@@ -132,3 +132,39 @@ Report what actually ran and which behaviors remain untested. Do not equate an e
 
 **Project example (independent design, not yet executed):** For the offline prompt library, explore sequences such as search, switch language, select, edit, switch back and reset. Check that both menus contain the same item IDs when there are matches; editing affects only the current language and template; resetting restores that prompt without changing other drafts. Retain the fixed fourteenth-template expansion test. Record exercised actions, and distinguish a real-browser test from a simulated DOM or source inspection. The method does not require installing a particular tool.
 
+## 2027-01-01 (UTC+8) · 让协调者验收建议，并保留人工抽查 / Verify delegated recommendations and retain human spot checks
+
+**来源 / Sources:** Lauren Tan 在 2026-12-31 发布的 [提示词尝试](https://x.com/poteto/status/2138460115108057535)（02:19 UTC）、[关于项目协调者的补充解释](https://x.com/poteto/status/2138492315534790766)（04:27 UTC）及[代码抽查](https://x.com/poteto/status/2138537400406331705)（07:27 UTC）。X 原帖无法直接读取；通过[公开索引](https://tibopoteto.lol/feed?person=poteto)、[提示词镜像](https://lgtm.news/item/1696)及[公开回复镜像的检索结果](https://www.teapawt.net/poteto/with_replies)交叉核对。 / Direct X access was unavailable; the public index and mirror results corroborate the posts.
+
+### 中文
+
+Lauren 最近尝试用更强烈的措辞追问 AI 对建议的把握。她随后解释，这只是让项目协调者在转呈其他 Agent 的方案之前先做调查的一种简写。另一个回复中，她介绍了自己的代码审查习惯：从 PR 或主分支中抽查文件，具体关注位置取决于项目特点与经验，没有固定比例。两条建议都不意味着自报信心或抽查足以证明质量。
+
+**Poteto 独立改编：** 将协调者设为建议的验收者，而不是结果的转发者。对重要建议，要求协调者核验原始证据、比较备选方案、注明未验证的假设；保留人对关键或高风险改动的检查，并用定期抽查寻找自动化规则遗漏的错误。抽查发现的重复错误再转化为正反例和可执行检查。
+
+```text
+你负责汇总其他 Agent 对[项目问题]的建议。
+在推荐任何方案之前，自行核对决定性的证据和约束，提出一个可能推翻它的反例，并比较最强的备选方案。
+把已核验事实、待验证假设、风险和你的推荐理由分开。
+如果证据不足，先提出最小验证步骤，不要用自报置信度替代证据。
+标出需要人检查的高风险改动；如果发现重复问题，留下可重放的失败案例。
+```
+
+**适用场景：** 多 Agent 代码审查、研究方案选择或自动化维护。抽查发现问题不代表其他未抽查内容正确，也不能代替关键路径的完整测试。上述提示词为独立改编，尚未完成模型行为对照测试。
+
+### English
+
+Tan described trying forceful wording to challenge an agent's commitment to its recommendations. Her follow-up explained that she uses it as shorthand for asking a project coordinator to investigate proposals from other agents before presenting them. In a separate reply she described sampling files in pull requests or on main, with attention guided by knowledge of the codebase rather than a fixed pattern. Neither reported practice establishes that self-reported certainty or sampling alone proves quality.
+
+**Independent Poteto adaptation:** Make the coordinator responsible for accepting recommendations, not merely relaying them. For consequential decisions, check original evidence, compare alternatives and identify unverified assumptions. Retain human review of consequential changes and sample for gaps in automated checks. Convert recurring failures into replayable examples and executable checks.
+
+```text
+You are coordinating other agents' recommendations for [project problem].
+Before recommending a proposal, independently check the decisive evidence and constraints, look for a counterexample, and compare the strongest alternative.
+Separate verified facts, untested assumptions, risks and reasons for your recommendation.
+When evidence is insufficient, propose the smallest useful verification step. Do not substitute self-reported confidence for evidence.
+Flag high-risk changes for human review; preserve replayable failures when a problem recurs.
+```
+
+**When to use it:** Multi-agent code review, research decisions, and automated maintenance. A spot check cannot establish correctness of unsampled work or replace critical-path tests. The adaptation has not yet undergone comparative model-behavior testing.
+
