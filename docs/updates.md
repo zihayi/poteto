@@ -168,3 +168,41 @@ Flag high-risk changes for human review; preserve replayable failures when a pro
 
 **When to use it:** Multi-agent code review, research decisions, and automated maintenance. A spot check cannot establish correctness of unsampled work or replace critical-path tests. The adaptation has not yet undergone comparative model-behavior testing.
 
+## 2027-01-02 (UTC+8) · 用硬件性能上界指导优化 / Optimize against a hardware-derived bound
+
+**来源 / Sources:** Lauren Tan 的[性能优化提示词](https://x.com/poteto/status/2139142978375463208)（2027-01-01 23:33 UTC，即北京时间 1 月 2 日 07:33）。X 原帖无法直接读取；通过 [Tech Twitter 的原帖镜像](https://www.techtwitter.com/tweet/aa326df0-de1c-42ca-b716-289c29c9f5bc)和 [ProdClub 公开索引](https://prodclub.ai/radar/news)交叉核对正文及时间。/ Direct X access was unavailable; the two public mirrors corroborate the post, and the original post ID encodes its UTC timestamp.
+
+### 中文
+
+Lauren 刚分享了两条偏性能工程的提示词：定位根因而非停留在绕过问题的手段；对真正的热路径，先根据硬件能力估算可达到的性能，再反复优化，只保留有实际测量收益的改动。非热点的普通修复则保持简单。这是她报告的个人使用偏好，并非证明某一模型或提示词必然带来性能提升。
+
+**Poteto 独立改编：** 将已有的挑战性目标变成有依据的性能目标。先测代表性负载并确定瓶颈，再分别估计计算、访存或其他资源约束下的上界，解释理论峰值与实际可达性能的差距。逐项实验、保留正确性和稳定性验收；缓存可能是合理的算法优化，超时、资源限制也可能是必要的安全与可靠性保障，不能为了跑分随意去掉。
+
+```text
+请优化 [已确认的热路径]，保持 [正确性、精度、资源及稳定性约束] 不变。
+在相同硬件、输入形状、数据类型与运行条件下测量基线，定位最主要的性能瓶颈。
+根据计算峰值、有效内存带宽、数据搬运量或其他适用约束，给出有单位的性能上界或延迟下界，列出假设和不能达到理论值的原因。
+优先针对根因做最小的独立实验，先预测收益，再用多次测量和正确性测试验证；只保留有可重复收益的修改。
+不要为了跑分削弱必要的超时、资源限制或安全机制。非热点修复保持简单。
+报告基线、修改后结果、理论界限、实际测量条件与剩余差距。无法运行时，只提供分析和测试计划，不虚构收益。
+```
+
+**示例（计算演示，非实测）：** FP32 向量加法每项读取两个 4 字节元素并写出一个 4 字节元素。假设 100 万项、无额外内存流量、有效带宽 600 GB/s，则仅数据搬运的理想耗时约 20 μs。若假设基线为 40 μs，其时间是该理想下界的两倍；不能据此承诺一定获得 2 倍加速。还要测量实际流量、缓存命中、启动开销和不同输入规模。这个做法可独立于任何指定模型使用，提示词本身尚未完成模型行为对照测试。
+
+### English
+
+Tan shared a performance-oriented prompting approach: address underlying causes rather than settling for superficial fixes, derive a target from hardware capabilities on genuine hot paths, and retain optimizations only when measurements support them. Keep ordinary fixes outside hot paths straightforward. This describes her reported practice, not proof that any particular model or prompt produces speedups.
+
+**Independent Poteto adaptation:** Ground an ambitious target in an observable limit. Profile representative workloads, estimate relevant compute or data-movement bounds, and explain the gap between theoretical and attainable performance. Isolate experiments and preserve correctness and reliability. Caching can be a legitimate algorithmic optimization; timeouts and resource limits can be essential safeguards. Do not remove them simply to improve a benchmark.
+
+```text
+Optimize [confirmed hot path] while preserving [correctness, accuracy, resource and reliability constraints].
+Measure a baseline under the same hardware, input shapes, data types and run conditions; identify the dominant bottleneck.
+Estimate a performance upper bound or latency lower bound with units using peak compute, effective memory bandwidth, traffic or other applicable constraints. State the assumptions and why the theoretical limit may be unattainable.
+Run small, independent experiments targeting the root cause. Predict the gain, then verify it with repeated measurements and correctness tests; retain reproducible improvements only.
+Do not weaken essential timeouts, resource limits or safety mechanisms for scores. Keep cold-path fixes simple.
+Report the baseline, measured result, bound, measurement conditions and remaining gap. If execution is unavailable, provide the analysis and test plan, not fabricated results.
+```
+
+**Example (illustrative calculation, not a benchmark):** FP32 vector addition reads two 4-byte elements and writes one 4-byte element per result. Assuming one million elements, no extra traffic and an effective bandwidth of 600 GB/s, ideal data movement alone takes about 20 μs. A hypothetical 40 μs baseline is twice that lower bound, not a guarantee of a 2× speedup. Measure actual traffic, cache behavior, launch overhead and different input sizes. The approach is model-independent; the adapted prompt has not yet undergone comparative model-behavior testing.
+
